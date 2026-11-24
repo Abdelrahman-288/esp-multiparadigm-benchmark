@@ -1,0 +1,2832 @@
+{
+  "joint_P2_1b8d00b201": {
+    "config": {
+      "method": {
+        "name": "joint",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.5109649986459158,
+    "bwt": 0.0
+  },
+  "cumulative_P2_9a187ee125": {
+    "config": {
+      "method": {
+        "name": "cumulative",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.5119015733961694,
+    "bwt": 0.027018442262344733
+  },
+  "finetune_P2_63eccdc1cf": {
+    "config": {
+      "method": {
+        "name": "finetune",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.48461979538405836,
+    "bwt": 0.012716982774749142
+  },
+  "er_P2_b264660765": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.5007643719891629,
+    "bwt": 0.008979118157552035
+  },
+  "joint_P2_9196472476": {
+    "config": {
+      "method": {
+        "name": "joint",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "epochs": 20,
+      "seed": 42
+    },
+    "macro_f1": 0.5166424006681221,
+    "bwt": 0.0
+  },
+  "cumulative_P2_43e9b65c7f": {
+    "config": {
+      "method": {
+        "name": "cumulative",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "epochs": 20,
+      "seed": 42
+    },
+    "macro_f1": 0.5974748690883139,
+    "bwt": -0.013423479245045389
+  },
+  "finetune_P2_c0dca7c9e1": {
+    "config": {
+      "method": {
+        "name": "finetune",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "epochs": 20,
+      "seed": 42
+    },
+    "macro_f1": 0.018840579710144925,
+    "bwt": -0.3918274066541076
+  },
+  "er_P2_c57507bd07": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "epochs": 20,
+      "seed": 42
+    },
+    "macro_f1": 0.36647698808772633,
+    "bwt": -0.1717406505917418
+  },
+  "er_P2_90bdfb73a6": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.30309934310872694,
+    "bwt": -0.12563142890485632,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "balanced_er_P2_63e8a307c8": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.3476313248040187,
+    "bwt": -0.06452522659197885,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "der_plus_P2_ab10d2c54e": {
+    "config": {
+      "method": {
+        "name": "der_plus",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.0678833524961212,
+    "bwt": -0.21461937363734537,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "gdumb_P2_4ba7fd2e8d": {
+    "config": {
+      "method": {
+        "name": "gdumb",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.08824421578680622,
+    "bwt": -0.14516594516594516,
+    "misalignment_recall": 0.9423076923076923,
+    "rubbing_recall": 0.14285714285714285
+  },
+  "agem_P2_5db451f385": {
+    "config": {
+      "method": {
+        "name": "agem",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.2974448723535505,
+    "bwt": -0.08847113163544487,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.2857142857142857
+  },
+  "icarl_P2_7c7d21d099": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.4224229802498417,
+    "bwt": -0.028412402032427786,
+    "misalignment_recall": 0.75,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "ewc_P2_f461d0bc90": {
+    "config": {
+      "method": {
+        "name": "ewc",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.002644003777148253,
+    "bwt": -0.2979290891678568,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "online_ewc_P2_eb0c2bc96c": {
+    "config": {
+      "method": {
+        "name": "online_ewc",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.002644003777148253,
+    "bwt": -0.2979290891678568,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "si_P2_5b35b6d5c3": {
+    "config": {
+      "method": {
+        "name": "si",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.002644003777148253,
+    "bwt": -0.2979290891678568,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "mas_P2_86fc8b1700": {
+    "config": {
+      "method": {
+        "name": "mas",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.20119197994987464,
+    "bwt": -0.1826816209037005,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.2857142857142857
+  },
+  "lwf_P2_47b6edc046": {
+    "config": {
+      "method": {
+        "name": "lwf",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.009848224461368692,
+    "bwt": -0.2947198465491148,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "lucir_P2_42ddd04e0d": {
+    "config": {
+      "method": {
+        "name": "lucir",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.14587176501638216,
+    "bwt": -0.21823863983684266,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "er_P2_323b221f00": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.5214317011540478,
+    "bwt": -0.04391109888542499,
+    "misalignment_recall": 0.40384615384615385,
+    "rubbing_recall": 0.2857142857142857
+  },
+  "balanced_er_P2_fca4d36988": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.35155753615075935,
+    "bwt": -0.1740358842412758,
+    "misalignment_recall": 0.057692307692307696,
+    "rubbing_recall": 1.0
+  },
+  "der_plus_P2_2f3a7b504b": {
+    "config": {
+      "method": {
+        "name": "der_plus",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.2351881293057764,
+    "bwt": -0.21728800011855212,
+    "misalignment_recall": 0.8461538461538461,
+    "rubbing_recall": 0.0
+  },
+  "gdumb_P2_def8f81c69": {
+    "config": {
+      "method": {
+        "name": "gdumb",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3527630536473114,
+    "bwt": -0.08894700720759771,
+    "misalignment_recall": 0.9423076923076923,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "agem_P2_0b7b5f0b79": {
+    "config": {
+      "method": {
+        "name": "agem",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.04538371904706916,
+    "bwt": -0.35190591037831087,
+    "misalignment_recall": 0.3269230769230769,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "icarl_P2_a8de75349c": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.39236410937280086,
+    "bwt": -0.1520629919217853,
+    "misalignment_recall": 0.7115384615384616,
+    "rubbing_recall": 0.5714285714285714
+  },
+  "ewc_P2_45435ad888": {
+    "config": {
+      "method": {
+        "name": "ewc",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.002644003777148253,
+    "bwt": -0.3960692566597573,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "online_ewc_P2_fd37a000c9": {
+    "config": {
+      "method": {
+        "name": "online_ewc",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.002644003777148253,
+    "bwt": -0.3960692566597573,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "si_P2_4c0a2d643f": {
+    "config": {
+      "method": {
+        "name": "si",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.008430270745463148,
+    "bwt": -0.3932914788819795,
+    "misalignment_recall": 0.019230769230769232,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "mas_P2_ec07a6adfa": {
+    "config": {
+      "method": {
+        "name": "mas",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.18230991985270267,
+    "bwt": -0.13415486239619745,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.0
+  },
+  "lwf_P2_a3b0baae56": {
+    "config": {
+      "method": {
+        "name": "lwf",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.19554129068628534,
+    "bwt": -0.23985573690323367,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "lucir_P2_480ad0a032": {
+    "config": {
+      "method": {
+        "name": "lucir",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.2947985479418615,
+    "bwt": -0.2653395776951618,
+    "misalignment_recall": 0.7884615384615384,
+    "rubbing_recall": 0.0
+  },
+  "asbr_cl_P2_cc33806178": {
+    "config": {
+      "method": {
+        "name": "asbr_cl",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.40870131015765904,
+    "bwt": 0.017890254090510815,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "dggn_fscfd_P2_61fc9234c5": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.3736489669075254,
+    "bwt": -0.03481440111735362,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "risca_replay_P2_aeecde66ed": {
+    "config": {
+      "method": {
+        "name": "risca_replay",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.12495015137904113,
+    "bwt": -0.20836584254427648,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "scil_P2_37b30a3170": {
+    "config": {
+      "method": {
+        "name": "scil",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.3043006760198925,
+    "bwt": -0.06365887001317042,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "uciln_P2_ee924cad3a": {
+    "config": {
+      "method": {
+        "name": "uciln",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.19848209344612225,
+    "bwt": -0.17153573142019876,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "cir_buffer_P2_531eb0fea2": {
+    "config": {
+      "method": {
+        "name": "cir_buffer",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.002644003777148253,
+    "bwt": -0.380749175229278,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "asbr_cl_P2_8ead383f8f": {
+    "config": {
+      "method": {
+        "name": "asbr_cl",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.26808523469169027,
+    "bwt": -0.220342847140023,
+    "misalignment_recall": 0.3076923076923077,
+    "rubbing_recall": 0.5714285714285714
+  },
+  "dggn_fscfd_P2_f2edeff42a": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3689275715663881,
+    "bwt": -0.15822070883046496,
+    "misalignment_recall": 0.38461538461538464,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "risca_replay_P2_c0dd649e60": {
+    "config": {
+      "method": {
+        "name": "risca_replay",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3524062082232061,
+    "bwt": -0.2018739105709581,
+    "misalignment_recall": 0.8653846153846154,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "scil_P2_29509182c4": {
+    "config": {
+      "method": {
+        "name": "scil",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.2336865371960788,
+    "bwt": -0.2438765520601208,
+    "misalignment_recall": 0.8269230769230769,
+    "rubbing_recall": 0.0
+  },
+  "uciln_P2_ef9009124a": {
+    "config": {
+      "method": {
+        "name": "uciln",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3639686036406004,
+    "bwt": -0.07026115732790958,
+    "misalignment_recall": 0.8076923076923077,
+    "rubbing_recall": 0.0
+  },
+  "cir_buffer_P2_04b4cb8679": {
+    "config": {
+      "method": {
+        "name": "cir_buffer",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.002644003777148253,
+    "bwt": -0.44154167754937973,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "er_P2_fe0f700031": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.30309934310872694,
+    "bwt": -0.12563142890485632,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "er_P2_1d593ac8ec": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "class_weighted",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.2810357197222467,
+    "bwt": -0.1069942502227483,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "er_P2_31abc0db87": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "effective_number",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.41246146694544905,
+    "bwt": -0.12540034491254004,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "er_P2_af72be00c4": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "focal",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.27664313728224454,
+    "bwt": -0.07396266905252785,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "er_P2_efbba98c84": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "ldam",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.3899945700380137,
+    "bwt": -0.07209607536950285,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "er_P2_99fa1eca7b": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "balanced_softmax",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.36268351027881984,
+    "bwt": -0.1348184763460759,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.0
+  },
+  "er_P2_816184e765": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "smote",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.3137676705260852,
+    "bwt": -0.15592135364279142,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "er_P2_982530634e": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "balanced_sampler",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.41116675475687103,
+    "bwt": -0.1331911171128115,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.5714285714285714
+  },
+  "balanced_er_P2_78014491aa": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.3476313248040187,
+    "bwt": -0.06452522659197885,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "balanced_er_P2_268e1c8a87": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "class_weighted",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.3704512527594359,
+    "bwt": -0.04245888186838126,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.5714285714285714
+  },
+  "balanced_er_P2_ec7251b34c": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "effective_number",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.31653987657199567,
+    "bwt": -0.18092871684014175,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "balanced_er_P2_e1247bae72": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "focal",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.21547197133631787,
+    "bwt": -0.21961347381758162,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "balanced_er_P2_f556ff8258": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "ldam",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.36209725129568715,
+    "bwt": -0.1457048478550404,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "balanced_er_P2_1b36eb697e": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "balanced_softmax",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.44222840278597575,
+    "bwt": -0.031151696684430963,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.0
+  },
+  "balanced_er_P2_becb32336d": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "smote",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.1522878604279841,
+    "bwt": -0.2764226716088076,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "balanced_er_P2_e012b9a7ad": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "balanced_sampler",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.24163150689630436,
+    "bwt": -0.19536956767380392,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "icarl_P2_a0ff83e454": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.4224229802498417,
+    "bwt": -0.028412402032427786,
+    "misalignment_recall": 0.75,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "icarl_P2_14e0a07fc6": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "class_weighted",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.38219741299538323,
+    "bwt": -0.04216949431968686,
+    "misalignment_recall": 0.6923076923076923,
+    "rubbing_recall": 0.2857142857142857
+  },
+  "icarl_P2_167a62a7ea": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "effective_number",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.37404394053194745,
+    "bwt": -0.1398549496431396,
+    "misalignment_recall": 0.6730769230769231,
+    "rubbing_recall": 0.2857142857142857
+  },
+  "icarl_P2_014373cb31": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "focal",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.37176644984235757,
+    "bwt": -0.05726205758298186,
+    "misalignment_recall": 0.6346153846153846,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "icarl_P2_806ade3a51": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "ldam",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.4061207604795733,
+    "bwt": -0.05840682637858502,
+    "misalignment_recall": 0.7307692307692307,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "icarl_P2_121ecc04dc": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "balanced_softmax",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.37278499935402704,
+    "bwt": -0.04107117386963344,
+    "misalignment_recall": 0.5769230769230769,
+    "rubbing_recall": 0.2857142857142857
+  },
+  "icarl_P2_1b9ec53f67": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "smote",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.3716419640935596,
+    "bwt": -0.11776850663243477,
+    "misalignment_recall": 0.34615384615384615,
+    "rubbing_recall": 0.2857142857142857
+  },
+  "icarl_P2_c0de6c4b16": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "balanced_sampler",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.38289803853436644,
+    "bwt": -0.14057362549018515,
+    "misalignment_recall": 0.28846153846153844,
+    "rubbing_recall": 0.2857142857142857
+  },
+  "dggn_fscfd_P2_9164314582": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.3736489669075254,
+    "bwt": -0.03481440111735362,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "dggn_fscfd_P2_ff1194b38b": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "class_weighted",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.34381724975873507,
+    "bwt": -0.049557745064805425,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "dggn_fscfd_P2_c91a73cef5": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "effective_number",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.31977875492523805,
+    "bwt": -0.16039234264523095,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "dggn_fscfd_P2_f1b1459f74": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "focal",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.2076193070222921,
+    "bwt": -0.23486997241811106,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "dggn_fscfd_P2_2224bbfae0": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "ldam",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.3653987544874286,
+    "bwt": -0.14830081486050672,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "dggn_fscfd_P2_a911170081": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "balanced_softmax",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.3358017558219783,
+    "bwt": -0.10831939419872672,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.0
+  },
+  "dggn_fscfd_P2_a2bf088e79": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "smote",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.1669451450189155,
+    "bwt": -0.2764923209724236,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "dggn_fscfd_P2_dfcaeffb4a": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "balanced_sampler",
+      "buffer_size": 50,
+      "epochs": 2,
+      "seed": 42
+    },
+    "macro_f1": 0.17491554670254625,
+    "bwt": -0.25327143616617304,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "er_P2_34ee27ca45": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 20,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.26892704047474814,
+    "bwt": -0.22026764064633128,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "er_P2_ffa3ce050e": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.5214317011540478,
+    "bwt": -0.04391109888542499,
+    "misalignment_recall": 0.40384615384615385,
+    "rubbing_recall": 0.2857142857142857
+  },
+  "er_P2_f063e57a82": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 100,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.2797244505120716,
+    "bwt": -0.23177488251300832,
+    "misalignment_recall": 0.3076923076923077,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "er_P2_0869754379": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 200,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.33131000936821414,
+    "bwt": -0.16409098318597676,
+    "misalignment_recall": 0.038461538461538464,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "er_P2_7a4aaf1e53": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 500,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3351797331063135,
+    "bwt": -0.14126192235948337,
+    "misalignment_recall": 0.07692307692307693,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "balanced_er_P2_6bdc3369d6": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 20,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3079607677706851,
+    "bwt": -0.1796052863126034,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "balanced_er_P2_dd8b9e1ffb": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.35155753615075935,
+    "bwt": -0.1740358842412758,
+    "misalignment_recall": 0.057692307692307696,
+    "rubbing_recall": 1.0
+  },
+  "balanced_er_P2_d8a70b7f3f": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 100,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.27939447300053877,
+    "bwt": -0.25458787397169935,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "balanced_er_P2_29bab8000e": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 200,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.364898561838457,
+    "bwt": -0.2259760172789698,
+    "misalignment_recall": 0.3076923076923077,
+    "rubbing_recall": 1.0
+  },
+  "balanced_er_P2_14f8398a22": {
+    "config": {
+      "method": {
+        "name": "balanced_er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 500,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.4752379127692888,
+    "bwt": -0.05267622122564358,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 1.0
+  },
+  "icarl_P2_10909d4bf1": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 20,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3802995484564568,
+    "bwt": -0.15398497166789848,
+    "misalignment_recall": 0.7115384615384616,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "icarl_P2_22a25f3893": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.39236410937280086,
+    "bwt": -0.1520629919217853,
+    "misalignment_recall": 0.7115384615384616,
+    "rubbing_recall": 0.5714285714285714
+  },
+  "icarl_P2_c1d07b5dda": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 100,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3770486087755938,
+    "bwt": -0.15182760115366023,
+    "misalignment_recall": 0.7115384615384616,
+    "rubbing_recall": 0.2857142857142857
+  },
+  "icarl_P2_22762fc5dc": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 200,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3881014944289274,
+    "bwt": -0.15102181729267733,
+    "misalignment_recall": 0.7115384615384616,
+    "rubbing_recall": 0.5714285714285714
+  },
+  "icarl_P2_a4e6fce490": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 500,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.380457415406557,
+    "bwt": -0.15239303913886715,
+    "misalignment_recall": 0.75,
+    "rubbing_recall": 0.14285714285714285
+  },
+  "gdumb_P2_74229e34c7": {
+    "config": {
+      "method": {
+        "name": "gdumb",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 20,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.31870035870352037,
+    "bwt": -0.08335935922585472,
+    "misalignment_recall": 0.7884615384615384,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "gdumb_P2_c8ad20e259": {
+    "config": {
+      "method": {
+        "name": "gdumb",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3527630536473114,
+    "bwt": -0.08894700720759771,
+    "misalignment_recall": 0.9423076923076923,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "gdumb_P2_a68aa9c3e0": {
+    "config": {
+      "method": {
+        "name": "gdumb",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 100,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.34977717283458276,
+    "bwt": -0.10900435678997941,
+    "misalignment_recall": 0.7115384615384616,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "gdumb_P2_bc2430c231": {
+    "config": {
+      "method": {
+        "name": "gdumb",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 200,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.431159228348274,
+    "bwt": -0.02893676356449143,
+    "misalignment_recall": 0.6153846153846154,
+    "rubbing_recall": 1.0
+  },
+  "gdumb_P2_cbcd85e2e8": {
+    "config": {
+      "method": {
+        "name": "gdumb",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 500,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.6343474249105188,
+    "bwt": -0.0425178337566014,
+    "misalignment_recall": 0.4807692307692308,
+    "rubbing_recall": 0.7142857142857143
+  },
+  "dggn_fscfd_P2_db74e675f8": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 20,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.2967462165426172,
+    "bwt": -0.16782338329193272,
+    "misalignment_recall": 0.057692307692307696,
+    "rubbing_recall": 0.5714285714285714
+  },
+  "dggn_fscfd_P2_3c9058dab4": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3689275715663881,
+    "bwt": -0.15822070883046496,
+    "misalignment_recall": 0.38461538461538464,
+    "rubbing_recall": 0.8571428571428571
+  },
+  "dggn_fscfd_P2_222955fab4": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 100,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3977536181264251,
+    "bwt": -0.16317229696562174,
+    "misalignment_recall": 0.3076923076923077,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "dggn_fscfd_P2_0d491af613": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 200,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3658026800559099,
+    "bwt": -0.19251019270274725,
+    "misalignment_recall": 0.4230769230769231,
+    "rubbing_recall": 0.5714285714285714
+  },
+  "dggn_fscfd_P2_1281777e84": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "tabular",
+        "dim": 7
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 500,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.3872147747671879,
+    "bwt": -0.15526649217278232,
+    "misalignment_recall": 0.2692307692307692,
+    "rubbing_recall": 0.5714285714285714
+  },
+  "er_P2_3d8aee36ef": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "spectrum_band",
+        "dim": 300
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.2684753944560403,
+    "bwt": -0.16902381600712796,
+    "misalignment_recall": 0.5961538461538461,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "er_P2_d8773244bc": {
+    "config": {
+      "method": {
+        "name": "er",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "patches",
+        "dim": [
+          5,
+          64
+        ]
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.17387606972845224,
+    "bwt": -0.26344658764427703,
+    "misalignment_recall": 0.6153846153846154,
+    "rubbing_recall": 0.0
+  },
+  "icarl_P2_2ec0c3ba4e": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "spectrum_band",
+        "dim": 300
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.34234600780269775,
+    "bwt": -0.16251072063010444,
+    "misalignment_recall": 0.8269230769230769,
+    "rubbing_recall": 0.0
+  },
+  "icarl_P2_3716137344": {
+    "config": {
+      "method": {
+        "name": "icarl",
+        "fidelity": "FAITHFUL"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "patches",
+        "dim": [
+          5,
+          64
+        ]
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.27282792061843436,
+    "bwt": -0.17199553762454922,
+    "misalignment_recall": 0.9038461538461539,
+    "rubbing_recall": 0.2857142857142857
+  },
+  "dggn_fscfd_P2_91ae48a02b": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "spectrum_band",
+        "dim": 300
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.30922165668875456,
+    "bwt": -0.12955392916882003,
+    "misalignment_recall": 0.15384615384615385,
+    "rubbing_recall": 0.42857142857142855
+  },
+  "dggn_fscfd_P2_32bac0cab1": {
+    "config": {
+      "method": {
+        "name": "dggn_fscfd",
+        "fidelity": "ADAPTED"
+      },
+      "split": {
+        "protocol": "P2",
+        "fold_id": 0
+      },
+      "scenario": {
+        "type": "S1"
+      },
+      "representation": {
+        "modality": "patches",
+        "dim": [
+          5,
+          64
+        ]
+      },
+      "imbalance_strategy": "none",
+      "buffer_size": 50,
+      "epochs": 15,
+      "seed": 42
+    },
+    "macro_f1": 0.17045951859956238,
+    "bwt": -0.21379853921574074,
+    "misalignment_recall": 0.0,
+    "rubbing_recall": 0.0
+  }
+}

@@ -1,0 +1,19 @@
+# Phase 3: Buffer Capacity Sweep Grid (M in {20, 50, 100, 200, 500})
+
+methods:
+  - "er"
+  - "balanced_er"
+  - "icarl"
+  - "gdumb"
+  - "dggn_fscfd"
+
+protocol: "P2"
+scenario: "S1"
+modality: "tabular"
+imbalance_strategies:
+  - "none"
+
+buffer_sizes: [20, 50, 100, 200, 500]
+epochs: 15
+seeds: [42]
+folds: [0]

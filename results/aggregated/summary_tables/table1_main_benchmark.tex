@@ -1,0 +1,34 @@
+\begin{table*}[t]
+\centering
+\caption{Continual Learning Benchmark on ESPset (Protocol P2, Scenario S1, $M=50$).}
+\label{tab:main_benchmark}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Method} & \textbf{Fidelity} & \textbf{Macro-F1} $\uparrow$ & \textbf{BWT} $\uparrow$ & \textbf{Forgetting} $\downarrow$ & \textbf{Misalign Rec} $\uparrow$ & \textbf{Rubbing Rec} $\uparrow$ & \textbf{Time (s)} & \textbf{Mem (MB)} \\
+\midrule
+JOINT & \textsc{FAITHFUL} & 0.5166 & 0.0000 & 0.0000 & 0.0385 & 0.2857 & 20.1 & 17.5 \\
+CUMULATIVE & \textsc{FAITHFUL} & 0.5975 & -0.0134 & 0.0220 & 0.3077 & 0.2857 & 19.0 & 17.5 \\
+FINETUNE & \textsc{FAITHFUL} & 0.0188 & -0.3918 & 0.3918 & 1.0000 & 0.0000 & 6.7 & 17.4 \\
+ER & \textsc{FAITHFUL} & 0.5214 & -0.0439 & 0.0439 & 0.4038 & 0.2857 & 12.4 & 17.5 \\
+BALANCED-ER & \textsc{FAITHFUL} & 0.3516 & -0.1740 & 0.1740 & 0.0577 & 1.0000 & 7.5 & 17.5 \\
+DER-PLUS & \textsc{FAITHFUL} & 0.2352 & -0.2173 & 0.2173 & 0.8462 & 0.0000 & 16.4 & 17.5 \\
+GDUMB & \textsc{FAITHFUL} & 0.3528 & -0.0889 & 0.0889 & 0.9423 & 0.4286 & 0.6 & 17.4 \\
+AGEM & \textsc{FAITHFUL} & 0.0454 & -0.3519 & 0.3519 & 0.3269 & 0.4286 & 17.9 & 17.5 \\
+ICARL & \textsc{FAITHFUL} & 0.3924 & -0.1521 & 0.1521 & 0.7115 & 0.5714 & 5.8 & 17.5 \\
+EWC & \textsc{FAITHFUL} & 0.0026 & -0.3961 & 0.3961 & 0.0000 & 1.0000 & 5.6 & 17.7 \\
+ONLINE-EWC & \textsc{FAITHFUL} & 0.0026 & -0.3961 & 0.3961 & 0.0000 & 1.0000 & 5.6 & 17.5 \\
+SI & \textsc{FAITHFUL} & 0.0084 & -0.3933 & 0.3933 & 0.0192 & 0.7143 & 6.9 & 17.6 \\
+MAS & \textsc{FAITHFUL} & 0.1823 & -0.1342 & 0.1342 & 0.0000 & 0.0000 & 7.7 & 17.5 \\
+LWF & \textsc{FAITHFUL} & 0.1955 & -0.2399 & 0.2399 & 0.0000 & 0.4286 & 5.5 & 17.5 \\
+LUCIR & \textsc{FAITHFUL} & 0.2948 & -0.2653 & 0.2653 & 0.7885 & 0.0000 & 8.4 & 17.5 \\
+ASBR-CL & \textsc{ADAPTED} & 0.2681 & -0.2203 & 0.2203 & 0.3077 & 0.5714 & 6.0 & 17.5 \\
+DGGN-FSCFD & \textsc{ADAPTED} & 0.3689 & -0.1582 & 0.1582 & 0.3846 & 0.8571 & 7.0 & 17.5 \\
+RISCA-REPLAY & \textsc{ADAPTED} & 0.3524 & -0.2019 & 0.2019 & 0.8654 & 0.4286 & 12.3 & 17.5 \\
+SCIL & \textsc{ADAPTED} & 0.2337 & -0.2439 & 0.2439 & 0.8269 & 0.0000 & 9.2 & 17.5 \\
+UCILN & \textsc{ADAPTED} & 0.3640 & -0.0703 & 0.0703 & 0.8077 & 0.0000 & 12.4 & 17.5 \\
+CIR-BUFFER & \textsc{ADAPTED} & 0.0026 & -0.4415 & 0.4415 & 0.0000 & 1.0000 & 12.3 & 17.5 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

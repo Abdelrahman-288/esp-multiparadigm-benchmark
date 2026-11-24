@@ -1,0 +1,54 @@
+# Base configuration for ESPset Continual Learning Benchmark
+
+benchmark:
+  project_name: "esp-multiparadigm-continual"
+  seed: 42
+  deterministic: true
+  primary_metric: "macro_f1"
+  secondary_metrics:
+    - "misalignment_recall"
+    - "rubbing_recall"
+    - "bwt"
+    - "forgetting"
+
+dataset:
+  name: "espset"
+  data_dir: "data/espset"
+  load_spectrum: true
+  num_classes: 5
+  class_names: ["Normal", "Unbalance", "Faulty sensor", "Rubbing", "Misalignment"]
+  tabular_features: ["median(8,13)", "rms(98,102)", "median(98,102)", "peak1x", "peak2x", "a", "b"]
+
+representation:
+  modality: "tabular"  # Options: tabular (A), spectrum_band (B), patches (C)
+  input_dim: 7
+
+scenario:
+  type: "S1"  # Canonical: [Normal, Unbalance, Faulty sensor] -> [Rubbing] -> [Misalignment]
+  stages:
+    - [0, 1, 2]
+    - [3]
+    - [4]
+
+split:
+  protocol: "P2"  # P2: Stratified Group K-Fold by esp_id (leakage-free)
+  n_splits: 5
+  fold: 0
+
+method:
+  name: "er"  # Baseline Experience Replay
+  fidelity: "FAITHFUL"
+  buffer_size: 50
+  batch_size: 64
+  lr: 0.001
+  epochs_per_stage: 30
+  optimizer: "adamw"
+  weight_decay: 0.0001
+
+imbalance:
+  strategy: "none"  # Options: none, class_weighted, ldam, smote, balanced_sampler
+
+smoke:
+  is_smoke: false
+  smoke_samples_per_class: 20
+  smoke_epochs: 2

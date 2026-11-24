@@ -1,0 +1,277 @@
+{
+  "files": {
+    "features.csv": {
+      "exists": true,
+      "size_bytes": 673955
+    },
+    "spectrum.npy": {
+      "exists": true,
+      "size_bytes": 292021312
+    },
+    "spectrum.csv": {
+      "exists": true,
+      "size_bytes": 1825132400
+    }
+  },
+  "data_quality": {
+    "total_samples": 6032,
+    "null_counts": {
+      "median(8,13)": 0,
+      "rms(98,102)": 0,
+      "median(98,102)": 0,
+      "peak1x": 0,
+      "peak2x": 0,
+      "a": 0,
+      "b": 0
+    },
+    "nan_counts": 0,
+    "inf_counts": 0
+  },
+  "class_distribution": [
+    [
+      "Normal",
+      4801,
+      "79.59%",
+      "1.00 : 1"
+    ],
+    [
+      "Unbalance",
+      576,
+      "9.55%",
+      "8.34 : 1"
+    ],
+    [
+      "Faulty sensor",
+      295,
+      "4.89%",
+      "16.27 : 1"
+    ],
+    [
+      "Rubbing",
+      290,
+      "4.81%",
+      "16.56 : 1"
+    ],
+    [
+      "Misalignment",
+      70,
+      "1.16%",
+      "68.59 : 1"
+    ]
+  ],
+  "coverage_matrix": {
+    "0": {
+      "Normal": 201,
+      "Unbalance": 51,
+      "Faulty sensor": 0,
+      "Rubbing": 0,
+      "Misalignment": 0,
+      "Total": 252
+    },
+    "1": {
+      "Normal": 644,
+      "Unbalance": 34,
+      "Faulty sensor": 23,
+      "Rubbing": 46,
+      "Misalignment": 0,
+      "Total": 747
+    },
+    "2": {
+      "Normal": 277,
+      "Unbalance": 1,
+      "Faulty sensor": 10,
+      "Rubbing": 12,
+      "Misalignment": 0,
+      "Total": 300
+    },
+    "3": {
+      "Normal": 347,
+      "Unbalance": 6,
+      "Faulty sensor": 11,
+      "Rubbing": 56,
+      "Misalignment": 0,
+      "Total": 420
+    },
+    "4": {
+      "Normal": 578,
+      "Unbalance": 103,
+      "Faulty sensor": 60,
+      "Rubbing": 7,
+      "Misalignment": 52,
+      "Total": 800
+    },
+    "5": {
+      "Normal": 614,
+      "Unbalance": 58,
+      "Faulty sensor": 79,
+      "Rubbing": 79,
+      "Misalignment": 0,
+      "Total": 830
+    },
+    "6": {
+      "Normal": 272,
+      "Unbalance": 102,
+      "Faulty sensor": 4,
+      "Rubbing": 0,
+      "Misalignment": 0,
+      "Total": 378
+    },
+    "7": {
+      "Normal": 612,
+      "Unbalance": 72,
+      "Faulty sensor": 0,
+      "Rubbing": 0,
+      "Misalignment": 0,
+      "Total": 684
+    },
+    "8": {
+      "Normal": 309,
+      "Unbalance": 69,
+      "Faulty sensor": 108,
+      "Rubbing": 0,
+      "Misalignment": 0,
+      "Total": 486
+    },
+    "9": {
+      "Normal": 308,
+      "Unbalance": 73,
+      "Faulty sensor": 0,
+      "Rubbing": 22,
+      "Misalignment": 18,
+      "Total": 421
+    },
+    "10": {
+      "Normal": 639,
+      "Unbalance": 7,
+      "Faulty sensor": 0,
+      "Rubbing": 68,
+      "Misalignment": 0,
+      "Total": 714
+    },
+    "Total": {
+      "Normal": 4801,
+      "Unbalance": 576,
+      "Faulty sensor": 295,
+      "Rubbing": 290,
+      "Misalignment": 70,
+      "Total": 6032
+    }
+  },
+  "misalignment_analysis": {
+    "total_misalignment_samples": 70,
+    "pumps_present": [
+      4,
+      9
+    ],
+    "pumps_absent": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "10"
+    ],
+    "counts_per_pump": {
+      "4": 52,
+      "9": 18
+    },
+    "min_count": 18,
+    "max_count": 52
+  },
+  "rubbing_analysis": {
+    "total_count": 290,
+    "pumps_present": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      10
+    ],
+    "pumps_absent": [
+      "0",
+      "6",
+      "7",
+      "8"
+    ],
+    "counts_per_pump": {
+      "5": 79,
+      "10": 68,
+      "3": 56,
+      "1": 46,
+      "9": 22,
+      "2": 12,
+      "4": 7
+    }
+  },
+  "spectrum": {
+    "shape": [
+      6032,
+      12103
+    ],
+    "dtype": "float32",
+    "bin_1x": 3003,
+    "bin_2x": 6006,
+    "status": "VALID_MMAP"
+  },
+  "temporal": {
+    "has_explicit_timestamp": false,
+    "lag1_autocorrelation_by_pump": {
+      "0": 0.1585791508302626,
+      "1": 0.029879097414396982,
+      "2": -0.01754481949345719,
+      "3": -0.023886953556686522,
+      "4": -0.03746072736231657,
+      "5": -0.0021422345649280377,
+      "6": -0.06705506126941654,
+      "7": -0.08445929789789612,
+      "8": -0.02099814950683012,
+      "9": -0.019101646421446312,
+      "10": 0.02681010572776103
+    },
+    "mean_lag1_autocorrelation": -0.005216412372777888,
+    "is_temporal_ordering_verified": false,
+    "recommendation": "Temporal ordering NOT verified: ESPset lacks explicit timestamp columns. Row 'id' indices cannot be assumed to form a continuous physical time series. P6 temporal protocol and temporal replay policies (e.g. ASBR-CL temporal rule) must be adapted or disabled to prevent ungrounded time assumptions."
+  },
+  "protocol_feasibility": {
+    "P1 (Stratified Random 5-Fold)": {
+      "feasible": true,
+      "status": "LEAKAGE-PRONE REFERENCE ONLY",
+      "reason": "Samples from the same pump appear in both train and test partitions. Baseline only."
+    },
+    "P2 (Stratified Group K-Fold)": {
+      "feasible": true,
+      "status": "RECOMMENDED BENCHMARK PROTOCOL",
+      "reason": "Pumps grouped strictly into train/val/test splits without inter-pump leakage."
+    },
+    "P3 (Leave-One-Pump-Out LOPO)": {
+      "feasible": true,
+      "status": "FEASIBLE WITH STRICT MASKING",
+      "reason": "Pumps [0, 1, 2, 3, 5, 6, 7, 8, 10] have zero Misalignment samples. Test metrics for absent classes must be reported as undefined/NaN, never imputed as 0 or 1."
+    },
+    "P4 (Leave-K-Pumps-Out Repeated)": {
+      "feasible": true,
+      "status": "FEASIBLE",
+      "reason": "Repeated holdouts ensure every evaluation fold contains minority classes."
+    },
+    "P5 (Low-Data Fractions)": {
+      "feasible": true,
+      "status": "FEASIBLE",
+      "reason": "Subsamples within training pumps to evaluate severe data scarcity."
+    },
+    "P6 (Temporal Protocol)": {
+      "feasible": false,
+      "status": "NOT FEASIBLE / INVALIDATED",
+      "reason": "No timestamps exist in ESPset; row index cannot be proven to reflect chronological time series."
+    },
+    "P7 (Per-Pump Calibration)": {
+      "feasible": true,
+      "status": "FEASIBLE",
+      "reason": "Evaluate few-shot pump adaptation using few samples from unseen target pump."
+    }
+  }
+}

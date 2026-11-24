@@ -1,0 +1,23 @@
+# Phase 2b: Standard Continual Learning Baselines Screening Grid
+
+methods:
+  - "er"
+  - "balanced_er"
+  - "der_plus"
+  - "gdumb"
+  - "agem"
+  - "icarl"
+  - "ewc"
+  - "online_ewc"
+  - "si"
+  - "mas"
+  - "lwf"
+  - "lucir"
+
+protocol: "P2"       # Leakage-free Stratified Group K-Fold
+scenario: "S1"       # Canonical 3-stage Class-Incremental
+modality: "tabular"  # Representation A: 7 indicators -> MLP
+buffer_sizes: [50]   # Canonical buffer budget M=50
+epochs: 15           # 15 epochs per stage
+seeds: [42]
+folds: [0]

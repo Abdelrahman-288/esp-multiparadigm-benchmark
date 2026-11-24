@@ -1,0 +1,21 @@
+# Phase 3: Representation Modality Ablation Grid (Tabular vs Spectrum vs Patches)
+
+methods:
+  - "er"
+  - "icarl"
+  - "dggn_fscfd"
+
+protocol: "P2"
+scenario: "S1"
+modalities:
+  - "tabular"         # Representation A: 7 indicators -> TabularMLP
+  - "spectrum_band"   # Representation B: 256 FFT bins around 1X/2X -> Conv1DNet
+  - "patches"         # Representation C: 5 harmonic patches -> PatchTransformer
+
+imbalance_strategies:
+  - "none"
+
+buffer_sizes: [50]
+epochs: 15
+seeds: [42]
+folds: [0]

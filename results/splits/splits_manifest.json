@@ -1,0 +1,1244 @@
+{
+  "P1": [
+    {
+      "protocol": "P1",
+      "fold_id": 0,
+      "seed": 42,
+      "file": "splits\\P1\\fold_0_seed_42.npz",
+      "sha256": "801c50092149ef830ff06486ab47ca91037868a884c597cafe867e6e4469f327",
+      "train_samples": 4020,
+      "val_samples": 805,
+      "test_samples": 1207,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "test_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P1",
+      "fold_id": 1,
+      "seed": 42,
+      "file": "splits\\P1\\fold_1_seed_42.npz",
+      "sha256": "f360727ecfd536ee51a403b2d94fbdf4d3235f833d40b7885acb172a967324b4",
+      "train_samples": 4020,
+      "val_samples": 805,
+      "test_samples": 1207,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "test_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P1",
+      "fold_id": 2,
+      "seed": 42,
+      "file": "splits\\P1\\fold_2_seed_42.npz",
+      "sha256": "9352306c0dbddb39e2e97141651702def8f7dc84743e655a1b32528ea5a37bcd",
+      "train_samples": 4021,
+      "val_samples": 805,
+      "test_samples": 1206,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "test_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P1",
+      "fold_id": 3,
+      "seed": 42,
+      "file": "splits\\P1\\fold_3_seed_42.npz",
+      "sha256": "e70e9596298af6a8a07b6f3e9b82da551c9cab082817b39d89957552ec83e0d6",
+      "train_samples": 4021,
+      "val_samples": 805,
+      "test_samples": 1206,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "test_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P1",
+      "fold_id": 4,
+      "seed": 42,
+      "file": "splits\\P1\\fold_4_seed_42.npz",
+      "sha256": "a6bd4c63b0a84b7453ac1e9be6646ca691904f18d834125ce654f0f3cd49ac8b",
+      "train_samples": 4021,
+      "val_samples": 805,
+      "test_samples": 1206,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "test_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "pump_leakage_detected": true
+    }
+  ],
+  "P2": [
+    {
+      "protocol": "P2",
+      "fold_id": 0,
+      "seed": 42,
+      "file": "splits\\P2\\fold_0_seed_42.npz",
+      "sha256": "17f62ee9dafb1f9f4158fc14ce721919139dc44c9d3982b135b4bccf09de24e7",
+      "train_samples": 4233,
+      "val_samples": 747,
+      "test_samples": 1052,
+      "train_pumps": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        1
+      ],
+      "test_pumps": [
+        0,
+        4
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P2",
+      "fold_id": 1,
+      "seed": 42,
+      "file": "splits\\P2\\fold_1_seed_42.npz",
+      "sha256": "c252d779e9a1339d01741c3fea93578a65e8991004746331350e4e62171e4036",
+      "train_samples": 4000,
+      "val_samples": 747,
+      "test_samples": 1285,
+      "train_pumps": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        7,
+        10
+      ],
+      "val_pumps": [
+        1
+      ],
+      "test_pumps": [
+        6,
+        8,
+        9
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P2",
+      "fold_id": 2,
+      "seed": 42,
+      "file": "splits\\P2\\fold_2_seed_42.npz",
+      "sha256": "1c24a2c52658f9d7f2f18c02ca656fac9969d9d5a1b93c1b0e875275741586eb",
+      "train_samples": 4482,
+      "val_samples": 300,
+      "test_samples": 1250,
+      "train_pumps": [
+        0,
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        2
+      ],
+      "test_pumps": [
+        3,
+        5
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P2",
+      "fold_id": 3,
+      "seed": 42,
+      "file": "splits\\P2\\fold_3_seed_42.npz",
+      "sha256": "4e0898742b02847bfc15c223278f0eda650683f789d7bf1bd4eb2e035be10c20",
+      "train_samples": 3209,
+      "val_samples": 378,
+      "test_samples": 2445,
+      "train_pumps": [
+        0,
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "val_pumps": [
+        6
+      ],
+      "test_pumps": [
+        1,
+        2,
+        7,
+        10
+      ],
+      "pump_leakage_detected": false
+    }
+  ],
+  "P3": [
+    {
+      "protocol": "P3",
+      "fold_id": 0,
+      "seed": 42,
+      "file": "splits\\P3\\fold_0_seed_42.npz",
+      "sha256": "18a87d969aeec5d29251ea11f290be5df663af80e92b430b977ffe3b9a8bb584",
+      "train_samples": 5033,
+      "val_samples": 747,
+      "test_samples": 252,
+      "train_pumps": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        1
+      ],
+      "test_pumps": [
+        0
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P3",
+      "fold_id": 1,
+      "seed": 42,
+      "file": "splits\\P3\\fold_1_seed_42.npz",
+      "sha256": "79fdeffbf2d441b0bd69d5a0b6fff9f4bdb4a02fa1a75f2d5a271a0d114bca93",
+      "train_samples": 4985,
+      "val_samples": 300,
+      "test_samples": 747,
+      "train_pumps": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        2
+      ],
+      "test_pumps": [
+        1
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P3",
+      "fold_id": 2,
+      "seed": 42,
+      "file": "splits\\P3\\fold_2_seed_42.npz",
+      "sha256": "79f2d4bfa4ed0001c821a8b368d6f81550af8b478a50b39242ec26994487fe2c",
+      "train_samples": 5312,
+      "val_samples": 420,
+      "test_samples": 300,
+      "train_pumps": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        3
+      ],
+      "test_pumps": [
+        2
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P3",
+      "fold_id": 3,
+      "seed": 42,
+      "file": "splits\\P3\\fold_3_seed_42.npz",
+      "sha256": "36ba7e63b47e21bc0fe189c8a6977586063e3183145f5031f49bb3a8007fc233",
+      "train_samples": 4782,
+      "val_samples": 830,
+      "test_samples": 420,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        5
+      ],
+      "test_pumps": [
+        3
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P3",
+      "fold_id": 4,
+      "seed": 42,
+      "file": "splits\\P3\\fold_4_seed_42.npz",
+      "sha256": "e0599dd3abb7e29b8865c6bc6949e0a4d14d83802512b6846cf80f7cc00ef501",
+      "train_samples": 4402,
+      "val_samples": 830,
+      "test_samples": 800,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        5
+      ],
+      "test_pumps": [
+        4
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P3",
+      "fold_id": 5,
+      "seed": 42,
+      "file": "splits\\P3\\fold_5_seed_42.npz",
+      "sha256": "a832cedec9dc4d3228f50d09592162fde4dd2c20b0787f8a1f7064bc83894ccd",
+      "train_samples": 4518,
+      "val_samples": 684,
+      "test_samples": 830,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        7
+      ],
+      "test_pumps": [
+        5
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P3",
+      "fold_id": 6,
+      "seed": 42,
+      "file": "splits\\P3\\fold_6_seed_42.npz",
+      "sha256": "6f3dd272b1ea39cdc592dc3a9d044db397a00fac1c88d014d950e8aacbc0669a",
+      "train_samples": 5168,
+      "val_samples": 486,
+      "test_samples": 378,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "val_pumps": [
+        8
+      ],
+      "test_pumps": [
+        6
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P3",
+      "fold_id": 7,
+      "seed": 42,
+      "file": "splits\\P3\\fold_7_seed_42.npz",
+      "sha256": "a3fbeeb16b7f6457de0e66ea8491c1ea750b4eb7cb4b3364a3975152062d3aa0",
+      "train_samples": 4634,
+      "val_samples": 714,
+      "test_samples": 684,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "val_pumps": [
+        10
+      ],
+      "test_pumps": [
+        7
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P3",
+      "fold_id": 8,
+      "seed": 42,
+      "file": "splits\\P3\\fold_8_seed_42.npz",
+      "sha256": "80b65843bc24d2998a544d45d11d4ec61904fef2e3417730420349b8bdf4ace4",
+      "train_samples": 5294,
+      "val_samples": 252,
+      "test_samples": 486,
+      "train_pumps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "val_pumps": [
+        0
+      ],
+      "test_pumps": [
+        8
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P3",
+      "fold_id": 9,
+      "seed": 42,
+      "file": "splits\\P3\\fold_9_seed_42.npz",
+      "sha256": "aa8908d960acb3c14d392f4dba422369c375d3063b0e37ff94753db4162aae9f",
+      "train_samples": 5359,
+      "val_samples": 252,
+      "test_samples": 421,
+      "train_pumps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "val_pumps": [
+        0
+      ],
+      "test_pumps": [
+        9
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P3",
+      "fold_id": 10,
+      "seed": 42,
+      "file": "splits\\P3\\fold_10_seed_42.npz",
+      "sha256": "c793e93743578227df054cd644bc04953920ff72ed6c60576763cd6e9b7891ef",
+      "train_samples": 5018,
+      "val_samples": 300,
+      "test_samples": 714,
+      "train_pumps": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "val_pumps": [
+        2
+      ],
+      "test_pumps": [
+        10
+      ],
+      "pump_leakage_detected": false
+    }
+  ],
+  "P4": [
+    {
+      "protocol": "P4",
+      "fold_id": 0,
+      "seed": 42,
+      "file": "splits\\P4\\fold_0_seed_42.npz",
+      "sha256": "619a11cf6eac30aafce619443961b06894889001e949fed235ec1063795e333a",
+      "train_samples": 3815,
+      "val_samples": 714,
+      "test_samples": 1503,
+      "train_pumps": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "val_pumps": [
+        10
+      ],
+      "test_pumps": [
+        0,
+        5,
+        9
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P4",
+      "fold_id": 1,
+      "seed": 42,
+      "file": "splits\\P4\\fold_1_seed_42.npz",
+      "sha256": "dc91d42317f47ab1b200a17b81d21948f9473f0921fd02e87d29d0def68bcc93",
+      "train_samples": 4169,
+      "val_samples": 747,
+      "test_samples": 1116,
+      "train_pumps": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "val_pumps": [
+        1
+      ],
+      "test_pumps": [
+        0,
+        6,
+        8
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P4",
+      "fold_id": 2,
+      "seed": 42,
+      "file": "splits\\P4\\fold_2_seed_42.npz",
+      "sha256": "7701f22e107b5ad7e6fcea45418261a8fb460529ce627c76963e473da2c2b1b2",
+      "train_samples": 4184,
+      "val_samples": 684,
+      "test_samples": 1164,
+      "train_pumps": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "val_pumps": [
+        7
+      ],
+      "test_pumps": [
+        2,
+        6,
+        8
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P4",
+      "fold_id": 3,
+      "seed": 42,
+      "file": "splits\\P4\\fold_3_seed_42.npz",
+      "sha256": "7a22ec4434d93ead965d6ca5c524ff7f733866c1bdcf4e7009ff09c42f01dce2",
+      "train_samples": 3169,
+      "val_samples": 486,
+      "test_samples": 2377,
+      "train_pumps": [
+        0,
+        2,
+        3,
+        6,
+        7,
+        9,
+        10
+      ],
+      "val_pumps": [
+        8
+      ],
+      "test_pumps": [
+        1,
+        4,
+        5
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P4",
+      "fold_id": 4,
+      "seed": 42,
+      "file": "splits\\P4\\fold_4_seed_42.npz",
+      "sha256": "e282fe333eb320a29bcc0f608762802cb45c61eacf3facd9c338c2d85b206f5e",
+      "train_samples": 3797,
+      "val_samples": 830,
+      "test_samples": 1405,
+      "train_pumps": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        8,
+        10
+      ],
+      "val_pumps": [
+        5
+      ],
+      "test_pumps": [
+        2,
+        7,
+        9
+      ],
+      "pump_leakage_detected": false
+    }
+  ],
+  "P5_25pct": [
+    {
+      "protocol": "P5_25pct",
+      "fold_id": 0,
+      "seed": 42,
+      "file": "splits\\P5_25pct\\fold_0_seed_42.npz",
+      "sha256": "bc02e799220b2f8e7b2fb42af0d12a7d5e312d5ecba22e6347044675f0e65ce8",
+      "train_samples": 1057,
+      "val_samples": 747,
+      "test_samples": 1052,
+      "train_pumps": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        1
+      ],
+      "test_pumps": [
+        0,
+        4
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P5_25pct",
+      "fold_id": 1,
+      "seed": 42,
+      "file": "splits\\P5_25pct\\fold_1_seed_42.npz",
+      "sha256": "7786d8b2a51d80883e4d5579722f8cd5c683b5a1469243f388b6919124109e92",
+      "train_samples": 999,
+      "val_samples": 747,
+      "test_samples": 1285,
+      "train_pumps": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        7,
+        10
+      ],
+      "val_pumps": [
+        1
+      ],
+      "test_pumps": [
+        6,
+        8,
+        9
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P5_25pct",
+      "fold_id": 2,
+      "seed": 42,
+      "file": "splits\\P5_25pct\\fold_2_seed_42.npz",
+      "sha256": "27888d61548a8ff50552c06710b7d96107b14c768a8b0afb6bd5e92f4f7f798f",
+      "train_samples": 1117,
+      "val_samples": 300,
+      "test_samples": 1250,
+      "train_pumps": [
+        0,
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        2
+      ],
+      "test_pumps": [
+        3,
+        5
+      ],
+      "pump_leakage_detected": false
+    },
+    {
+      "protocol": "P5_25pct",
+      "fold_id": 3,
+      "seed": 42,
+      "file": "splits\\P5_25pct\\fold_3_seed_42.npz",
+      "sha256": "17bf64b2d6e65659cbb6d22a3ea451a15c1c41a8fff99cf2c501d416743b04fd",
+      "train_samples": 801,
+      "val_samples": 378,
+      "test_samples": 2445,
+      "train_pumps": [
+        0,
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "val_pumps": [
+        6
+      ],
+      "test_pumps": [
+        1,
+        2,
+        7,
+        10
+      ],
+      "pump_leakage_detected": false
+    }
+  ],
+  "P7_5shot": [
+    {
+      "protocol": "P7_5shot",
+      "fold_id": 0,
+      "seed": 42,
+      "file": "splits\\P7_5shot\\fold_0_seed_42.npz",
+      "sha256": "6256ea2f7fcc950b78a80b62c1904d7ec5a1716f9ac93fd82320b3a178e31338",
+      "train_samples": 5033,
+      "val_samples": 10,
+      "test_samples": 242,
+      "train_pumps": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        0
+      ],
+      "test_pumps": [
+        0
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P7_5shot",
+      "fold_id": 1,
+      "seed": 42,
+      "file": "splits\\P7_5shot\\fold_1_seed_42.npz",
+      "sha256": "6e8cbcd93a0578c651ecdc135dfb81949c2a31f7c13aacbd7c4f8c8da3dbfaa9",
+      "train_samples": 4985,
+      "val_samples": 20,
+      "test_samples": 727,
+      "train_pumps": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        1
+      ],
+      "test_pumps": [
+        1
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P7_5shot",
+      "fold_id": 2,
+      "seed": 42,
+      "file": "splits\\P7_5shot\\fold_2_seed_42.npz",
+      "sha256": "8121ef76b1f2c535e7f3d0c6363ba845508bd2c9f0fe3e78400a8ffaa1f2b0d9",
+      "train_samples": 5312,
+      "val_samples": 16,
+      "test_samples": 284,
+      "train_pumps": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        2
+      ],
+      "test_pumps": [
+        2
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P7_5shot",
+      "fold_id": 3,
+      "seed": 42,
+      "file": "splits\\P7_5shot\\fold_3_seed_42.npz",
+      "sha256": "7e602e016950195554839e9472e96284355a6cb3cc6993aa0d8ea5ba1687f19b",
+      "train_samples": 4782,
+      "val_samples": 20,
+      "test_samples": 400,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        3
+      ],
+      "test_pumps": [
+        3
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P7_5shot",
+      "fold_id": 4,
+      "seed": 42,
+      "file": "splits\\P7_5shot\\fold_4_seed_42.npz",
+      "sha256": "2d3905f049971d4ed79ed94b806837c349d3a28b64b5ba8a798f2f64ab22b265",
+      "train_samples": 4402,
+      "val_samples": 25,
+      "test_samples": 775,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        4
+      ],
+      "test_pumps": [
+        4
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P7_5shot",
+      "fold_id": 5,
+      "seed": 42,
+      "file": "splits\\P7_5shot\\fold_5_seed_42.npz",
+      "sha256": "96070f0768a57a5ce5fd06204e689aea88c6e1b92271000c3c6a10fe994d2677",
+      "train_samples": 4518,
+      "val_samples": 20,
+      "test_samples": 810,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        10
+      ],
+      "val_pumps": [
+        5
+      ],
+      "test_pumps": [
+        5
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P7_5shot",
+      "fold_id": 6,
+      "seed": 42,
+      "file": "splits\\P7_5shot\\fold_6_seed_42.npz",
+      "sha256": "99169b91dfec9632419fb3af852e64dadb0a668191c21e86212d24fcf85de50f",
+      "train_samples": 5168,
+      "val_samples": 12,
+      "test_samples": 366,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "val_pumps": [
+        6
+      ],
+      "test_pumps": [
+        6
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P7_5shot",
+      "fold_id": 7,
+      "seed": 42,
+      "file": "splits\\P7_5shot\\fold_7_seed_42.npz",
+      "sha256": "1219b4748c7332eb7b118baf05f2a66a2bd529eca5d5f90b1a561ea22f460989",
+      "train_samples": 4634,
+      "val_samples": 10,
+      "test_samples": 674,
+      "train_pumps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "val_pumps": [
+        7
+      ],
+      "test_pumps": [
+        7
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P7_5shot",
+      "fold_id": 8,
+      "seed": 42,
+      "file": "splits\\P7_5shot\\fold_8_seed_42.npz",
+      "sha256": "3805373d887e6dbb772c4efb833812a792bffd3762760e119241b0afb4b1cdd1",
+      "train_samples": 5294,
+      "val_samples": 15,
+      "test_samples": 471,
+      "train_pumps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "val_pumps": [
+        8
+      ],
+      "test_pumps": [
+        8
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P7_5shot",
+      "fold_id": 9,
+      "seed": 42,
+      "file": "splits\\P7_5shot\\fold_9_seed_42.npz",
+      "sha256": "0de8d12de4f00f46071458b887c6f575a2c9183b46d5b965e80dbc135e1b0ce8",
+      "train_samples": 5359,
+      "val_samples": 20,
+      "test_samples": 401,
+      "train_pumps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "val_pumps": [
+        9
+      ],
+      "test_pumps": [
+        9
+      ],
+      "pump_leakage_detected": true
+    },
+    {
+      "protocol": "P7_5shot",
+      "fold_id": 10,
+      "seed": 42,
+      "file": "splits\\P7_5shot\\fold_10_seed_42.npz",
+      "sha256": "3cd5a2373de34727a5db741b26744b723c9f5a4cde10ec33848a90fca402177b",
+      "train_samples": 5018,
+      "val_samples": 15,
+      "test_samples": 699,
+      "train_pumps": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "val_pumps": [
+        10
+      ],
+      "test_pumps": [
+        10
+      ],
+      "pump_leakage_detected": true
+    }
+  ]
+}

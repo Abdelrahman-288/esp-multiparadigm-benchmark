@@ -1,0 +1,17 @@
+# Phase 2c: Published Continual Learning Paper Reproduction Grid
+
+methods:
+  - "asbr_cl"
+  - "dggn_fscfd"
+  - "risca_replay"
+  - "scil"
+  - "uciln"
+  - "cir_buffer"
+
+protocol: "P2"       # Leakage-free Stratified Group K-Fold
+scenario: "S1"       # Canonical 3-stage Class-Incremental
+modality: "tabular"  # Representation A: 7 indicators -> MLP
+buffer_sizes: [50]   # Canonical buffer budget M=50
+epochs: 15           # 15 epochs per stage
+seeds: [42]
+folds: [0]

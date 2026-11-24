@@ -1,0 +1,25 @@
+# Phase 3: Factorial Imbalance Strategy Screening Grid
+
+methods:
+  - "er"
+  - "balanced_er"
+  - "icarl"
+  - "dggn_fscfd"
+
+protocol: "P2"
+scenario: "S1"
+modality: "tabular"
+imbalance_strategies:
+  - "none"
+  - "class_weighted"
+  - "effective_number"
+  - "focal"
+  - "ldam"
+  - "balanced_softmax"
+  - "smote"
+  - "balanced_sampler"
+
+buffer_sizes: [50]
+epochs: 15
+seeds: [42]
+folds: [0]
