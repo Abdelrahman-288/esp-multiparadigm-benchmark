@@ -1,0 +1,15 @@
+# Step 5: protocol comparison on S1. P4 = leave-3-pumps-out (5 repeats), P5_25pct = 25% low-data.
+# P7 (few-shot pump adaptation) is intentionally excluded: run_experiment does not yet train on
+# the P7 adaptation shots, so a "P7" run would just be P3 on a smaller test set.
+methods: [joint, finetune, icarl, gdumb, lucir, er, balanced_er, dggn_fscfd, der_plus, asbr_cl, scil]
+protocols: [P4, P5_25pct]
+protocol_folds:
+  P4: [0, 1, 2, 3, 4]
+  P5_25pct: [0, 1, 2, 3]
+scenario: "S1"
+modality: "tabular"
+imbalance_strategies: ["none"]
+buffer_sizes: [50]
+epochs: 15   # ignored for tuned runs: each method uses its tuned epochs
+tuned: true  # Step-3 tuned HPs (primary setting, decided 2026-11-28)
+seeds: [42, 66, 2024, 3407, 6546]

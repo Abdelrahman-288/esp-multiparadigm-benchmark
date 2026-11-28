@@ -184,6 +184,7 @@ class iCaRLStrategy(BaseCLStrategy):
 
         cand_classes = [c for c in self.seen_classes if c in self.class_means]
         means_matrix = torch.stack([self.class_means[c] for c in cand_classes]).to(self.device)
+        all_scores = []
 
         with torch.no_grad():
             for batch in data_loader:
@@ -194,12 +195,19 @@ class iCaRLStrategy(BaseCLStrategy):
 
                 # Negative Euclidean distance
                 dists = torch.cdist(feats, means_matrix, p=2)
+                scores_full = torch.full((x.size(0), 5), -1e9, device=self.device)
+                for idx_c, c_id in enumerate(cand_classes):
+                    scores_full[:, c_id] = -dists[:, idx_c]
+
                 pred_indices = torch.argmin(dists, dim=-1).cpu().numpy()
                 preds = [cand_classes[i] for i in pred_indices]
 
                 all_preds.extend(preds)
                 all_targets.extend(y.cpu().numpy().tolist())
+                all_scores.append(scores_full.cpu().numpy())
 
-        y_true = np.array(all_targets)
-        y_pred = np.array(all_preds)
+        y_true = np.array(all_targets, dtype=np.int64)
+        y_pred = np.array(all_preds, dtype=np.int64)
+        logits_arr = np.concatenate(all_scores, axis=0) if all_scores else np.empty((0, 5), dtype=np.float32)
+        self.last_eval_outputs = {"y_true": y_true, "y_pred": y_pred, "logits": logits_arr}
         return compute_classification_metrics(y_true, y_pred, all_classes=active_classes)

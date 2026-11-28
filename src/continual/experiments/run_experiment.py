@@ -22,9 +22,16 @@ from src.continual.utils.seed import set_seed
 from src.continual.utils.paths import get_configs_dir, get_results_dir
 from src.continual.data.espset import ESPset, ESPsetDataset, get_espset_dataloader
 from src.continual.data.transforms import StageWiseScaler
-from src.continual.splits.base import Fold
+from typing import Any, Dict, Optional
+from src.continual.splits.base import Fold, audit_fold_leakage
+from src.continual.splits.random_kfold import generate_p1_splits
 from src.continual.splits.group_kfold import generate_p2_splits
+from src.continual.splits.lopo import generate_p3_splits
+from src.continual.splits.leave_k_pumps import generate_p4_splits
+from src.continual.splits.low_data import generate_p5_splits
+from src.continual.splits.pump_adaptation import generate_p7_splits
 from src.continual.scenarios.class_incremental import get_canonical_s1_scenario, get_s2_permutations
+from src.continual.scenarios.domain_incremental import get_s3_scenario
 from src.continual.models import build_model
 from src.continual.methods import build_strategy
 from src.continual.metrics.cl_metrics import CLMetricsCalculator
@@ -54,6 +61,8 @@ def run_experiment(
     fold_id: int = 0,
     seed: int = 42,
     smoke: bool = False,
+    tuned: bool = False,
+    method_kwargs: Optional[Dict[str, Any]] = None,
     device: str = "cuda" if torch.cuda.is_available() else "cpu"
 ):
     if smoke:
@@ -85,20 +94,45 @@ def run_experiment(
     labels = espset.labels
     esp_ids = espset.esp_ids
 
-    # 2. Load Split Fold
+    # 2. Load Split Fold (use canonical seed=42 pump-group split when seed-specific file absent)
     splits_dir = get_results_dir() / "splits" / protocol
     fold_file = splits_dir / f"fold_{fold_id}_seed_{seed}.npz"
+    fallback_seed42 = splits_dir / f"fold_{fold_id}_seed_42.npz"
     if fold_file.exists():
         fold = Fold.load(fold_file)
+    elif fallback_seed42.exists():
+        fold = Fold.load(fallback_seed42)
     else:
-        # Fallback generate if not yet generated
-        print(f"Split file {fold_file} not found. Generating on the fly...")
-        folds = generate_p2_splits(labels, esp_ids, seed=seed)
+        print(f"Split file {fold_file} not found. Generating on the fly for {protocol}...")
+        if protocol == "P1":
+            folds = generate_p1_splits(labels, esp_ids, n_splits=5, seed=42)
+        elif protocol == "P2":
+            folds = generate_p2_splits(labels, esp_ids, seed=42)
+        elif protocol == "P3":
+            folds = generate_p3_splits(labels, esp_ids, seed=42)
+        elif protocol == "P4":
+            folds = generate_p4_splits(labels, esp_ids, k_pumps=3, n_repeats=5, seed=42)
+        elif protocol.startswith("P5"):
+            frac = float(protocol.split("_")[1].replace("pct", "")) / 100.0 if "_" in protocol else 0.25
+            folds = generate_p5_splits(labels, esp_ids, fraction=frac, seed=42)
+        elif protocol.startswith("P7"):
+            shots = int(protocol.split("_")[1].replace("shot", "")) if "_" in protocol else 5
+            folds = generate_p7_splits(labels, esp_ids, shots_per_class=shots, seed=42)
+        else:
+            raise ValueError(f"Unknown protocol: {protocol}")
         fold = folds[fold_id]
+
+    # Strict runtime pump leakage assertion for pump-grouped protocols
+    if protocol in ["P2", "P3", "P4"] or protocol.startswith("P5"):
+        leak_audit = audit_fold_leakage(fold, esp_ids)
+        if leak_audit["is_pump_leaked"]:
+            raise RuntimeError(f"CRITICAL: Pump leakage detected in {protocol} fold {fold_id}: {leak_audit}")
 
     # 3. Build Scenario
     if scenario_type == "S1":
         scenario = get_canonical_s1_scenario(fold, labels)
+    elif scenario_type == "S3":
+        scenario = get_s3_scenario(fold, labels, esp_ids, n_groups=3)
     else:
         s2_dict = get_s2_permutations(fold, labels)
         if scenario_type in s2_dict:
@@ -112,22 +146,26 @@ def run_experiment(
     head_type = "cosine" if method_name == "lucir" else "linear"
     model = build_model(modality=modality, input_dim=in_dim, num_classes=5, head_type=head_type)
 
+    extra_kwargs = dict(method_kwargs or {})
     strategy = build_strategy(
         name=method_name,
         model=model,
         lr=lr,
         buffer_size=buffer_size,
         device=device,
-        seed=seed
+        seed=seed,
+        **extra_kwargs
     )
 
     cl_metrics = CLMetricsCalculator(num_stages=num_stages)
+    cl_metrics_bal_acc = CLMetricsCalculator(num_stages=num_stages)
     cost_tracker = CostTracker()
     total_train_time = 0.0
 
-    # Fit scaler strictly on fold train data
+    # Fit scaler strictly on Stage 0 training data only (no look-ahead to future stages)
     scaler = StageWiseScaler(scaler_type="standard")
-    scaler.fit(x_data[fold.train_indices].reshape(len(fold.train_indices), -1))
+    stage0_tr = scenario[0].train_indices
+    scaler.fit(x_data[stage0_tr].reshape(len(stage0_tr), -1))
 
     def transform_x(x_arr):
         orig_shape = x_arr.shape
@@ -135,61 +173,87 @@ def run_experiment(
         scaled = scaler.transform(flat)
         return scaled.reshape(orig_shape)
 
-    # 5. Execute Continual Training across Stages
-    print(f"\nTraining across {num_stages} sequential stages...")
-    for stage_idx in range(num_stages):
-        stage = scenario[stage_idx]
-        print(f"  --> Stage {stage_idx}: Classes {stage.stage_classes} (Samples: {len(stage.train_indices)})...")
-
-        cost_tracker.start_stage()
-        x_tr = transform_x(x_data[stage.train_indices])
-        y_tr = labels[stage.train_indices]
-
-        # Apply data-level resampling (SMOTE / RandomOver) if requested (tabular only)
+    def _build_loader_and_criterion(x_arr, y_arr):
         if imbalance_strategy in ["smote", "random_over", "adasyn"] and modality == "tabular":
-            x_tr, y_tr = apply_tabular_resampling(x_tr, y_tr, strategy=imbalance_strategy, seed=seed)
+            x_arr, y_arr = apply_tabular_resampling(x_arr, y_arr, strategy=imbalance_strategy, seed=seed)
 
-        # Apply loss-level re-weighting or margin adjustment
-        if imbalance_strategy == "class_weighted":
-            weights = compute_class_weights(y_tr, num_classes=5, weight_type="inverse")
+        if imbalance_strategy in ["class_weighted", "balanced_ce", "balanced_both"]:
+            weights = compute_class_weights(y_arr, num_classes=5, weight_type="inverse")
             strategy.criterion = nn.CrossEntropyLoss(weight=weights.to(device))
         elif imbalance_strategy == "effective_number":
-            weights = compute_class_weights(y_tr, num_classes=5, weight_type="effective_number")
+            weights = compute_class_weights(y_arr, num_classes=5, weight_type="effective_number")
             strategy.criterion = nn.CrossEntropyLoss(weight=weights.to(device))
         elif imbalance_strategy == "focal":
             strategy.criterion = FocalLoss(gamma=2.0)
         elif imbalance_strategy == "ldam":
-            cls_counts = np.bincount(y_tr, minlength=5).tolist()
+            cls_counts = np.bincount(y_arr, minlength=5).tolist()
             strategy.criterion = LDAMLoss(cls_num_list=cls_counts, max_m=0.5, s=30.0)
         elif imbalance_strategy == "balanced_softmax":
-            cls_counts = np.bincount(y_tr, minlength=5).tolist()
+            cls_counts = np.bincount(y_arr, minlength=5).tolist()
             strategy.criterion = BalancedSoftmaxLoss(cls_num_list=cls_counts)
 
-        tr_ds = ESPsetDataset(x_tr, y_tr)
+        ds = ESPsetDataset(x_arr, y_arr)
+        if imbalance_strategy in ["balanced_sampler", "balanced_both"] and len(np.unique(y_arr)) > 1:
+            batch_sampler = BalancedBatchSampler(y_arr, batch_size=batch_size, seed=seed)
+            return torch.utils.data.DataLoader(ds, batch_sampler=batch_sampler)
+        return get_espset_dataloader(ds, batch_size=batch_size, shuffle=True)
 
-        if imbalance_strategy == "balanced_sampler" and len(np.unique(y_tr)) > 1:
-            batch_sampler = BalancedBatchSampler(y_tr, batch_size=batch_size, seed=seed)
-            tr_loader = torch.utils.data.DataLoader(tr_ds, batch_sampler=batch_sampler)
-        else:
-            tr_loader = get_espset_dataloader(tr_ds, batch_size=batch_size, shuffle=True)
+    # 5. Execute Training (Offline Joint vs Sequential Continual)
+    if method_name.lower() == "joint":
+        print("\nTraining Joint offline upper bound across all training samples...")
+        cost_tracker.start_stage()
+        x_tr = transform_x(x_data[fold.train_indices])
+        y_tr = labels[fold.train_indices]
+        tr_loader = _build_loader_and_criterion(x_tr, y_tr)
+        strategy.train_stage(scenario[num_stages - 1], tr_loader, epochs=epochs)
+        total_train_time += cost_tracker.stop_stage(0)
 
-        strategy.train_stage(stage, tr_loader, epochs=epochs)
-        stage_time = cost_tracker.stop_stage(stage_idx)
-        total_train_time += stage_time
-
-        # Evaluate performance on all tasks seen so far
-        for eval_st in range(stage_idx + 1):
+        for eval_st in range(num_stages):
             test_indices = scenario[eval_st].task_test_indices
             if len(test_indices) == 0:
                 continue
             x_te = transform_x(x_data[test_indices])
             y_te = labels[test_indices]
-            te_ds = ESPsetDataset(x_te, y_te)
-            te_loader = get_espset_dataloader(te_ds, batch_size=batch_size, shuffle=False)
+            te_loader = get_espset_dataloader(ESPsetDataset(x_te, y_te), batch_size=batch_size, shuffle=False)
+            eval_res = strategy.evaluate(te_loader, active_classes=scenario[num_stages - 1].cumulative_classes)
+            cl_metrics.record_eval(num_stages - 1, eval_st, eval_res["macro_f1"])
+            cl_metrics.record_eval(eval_st, eval_st, eval_res["macro_f1"])
+            cl_metrics_bal_acc.record_eval(num_stages - 1, eval_st, eval_res["balanced_accuracy"])
+            cl_metrics_bal_acc.record_eval(eval_st, eval_st, eval_res["balanced_accuracy"])
+    else:
+        print(f"\nTraining across {num_stages} sequential stages...")
+        cumulative_train_indices = []
+        for stage_idx in range(num_stages):
+            stage = scenario[stage_idx]
+            if method_name.lower() == "cumulative":
+                cumulative_train_indices.extend(stage.train_indices.tolist())
+                current_indices = np.array(cumulative_train_indices, dtype=np.int64)
+            else:
+                current_indices = stage.train_indices
 
-            eval_res = strategy.evaluate(te_loader, active_classes=scenario[stage_idx].cumulative_classes)
-            score = eval_res.get("balanced_accuracy", eval_res["macro_f1"])
-            cl_metrics.record_eval(stage_idx, eval_st, score)
+            print(f"  --> Stage {stage_idx}: Classes {stage.stage_classes} (Samples: {len(current_indices)})...")
+            cost_tracker.start_stage()
+            x_tr = transform_x(x_data[current_indices])
+            y_tr = labels[current_indices]
+            tr_loader = _build_loader_and_criterion(x_tr, y_tr)
+
+            strategy.train_stage(stage, tr_loader, epochs=epochs)
+            stage_time = cost_tracker.stop_stage(stage_idx)
+            total_train_time += stage_time
+
+            # Evaluate performance on all tasks seen so far
+            for eval_st in range(stage_idx + 1):
+                test_indices = scenario[eval_st].task_test_indices
+                if len(test_indices) == 0:
+                    continue
+                x_te = transform_x(x_data[test_indices])
+                y_te = labels[test_indices]
+                te_ds = ESPsetDataset(x_te, y_te)
+                te_loader = get_espset_dataloader(te_ds, batch_size=batch_size, shuffle=False)
+
+                eval_res = strategy.evaluate(te_loader, active_classes=scenario[stage_idx].cumulative_classes)
+                cl_metrics.record_eval(stage_idx, eval_st, eval_res["macro_f1"])
+                cl_metrics_bal_acc.record_eval(stage_idx, eval_st, eval_res["balanced_accuracy"])
 
     # 6. Final Overall Evaluation on Full Test Set
     all_test_x = transform_x(x_data[fold.test_indices])
@@ -197,14 +261,37 @@ def run_experiment(
     final_te_ds = ESPsetDataset(all_test_x, all_test_y)
     final_te_loader = get_espset_dataloader(final_te_ds, batch_size=batch_size, shuffle=False)
     final_metrics = strategy.evaluate(final_te_loader, active_classes=list(range(5)))
+    test_outputs = getattr(strategy, "last_eval_outputs", None)
+    predictions_payload = None
+    if test_outputs is not None:
+        predictions_payload = {
+            "y_true": test_outputs["y_true"],
+            "y_pred": test_outputs["y_pred"],
+            "logits": test_outputs["logits"],
+            "test_indices": fold.test_indices,
+            "esp_ids": esp_ids[fold.test_indices]
+        }
+
+    # Validation evaluation (strictly on training-pump val_indices)
+    if len(fold.val_indices) > 0:
+        val_x = transform_x(x_data[fold.val_indices])
+        val_y = labels[fold.val_indices]
+        val_ds = ESPsetDataset(val_x, val_y)
+        val_loader = get_espset_dataloader(val_ds, batch_size=batch_size, shuffle=False)
+        val_res = strategy.evaluate(val_loader, active_classes=list(range(5)))
+        final_metrics["val_macro_f1"] = val_res["macro_f1"]
 
     # Measure latency
     sample_batch = torch.as_tensor(all_test_x[:16], dtype=torch.float32)
     latency_ms = cost_tracker.measure_inference_latency(model, sample_batch)
 
     cl_summary = cl_metrics.get_summary()
+    cl_bal_summary = cl_metrics_bal_acc.get_summary()
     final_metrics["bwt"] = cl_summary["bwt"]
     final_metrics["forgetting"] = cl_summary["forgetting"]
+    final_metrics["bwt_bal_acc"] = cl_bal_summary["bwt"]
+    final_metrics["forgetting_bal_acc"] = cl_bal_summary["forgetting"]
+    final_metrics["held_out_pumps"] = [int(p) for p in fold.test_pumps]
 
     timing_memory = {
         "total_train_time_sec": total_train_time,
@@ -222,17 +309,32 @@ def run_experiment(
         imbalance_strategy=imbalance_strategy,
         buffer_size=buffer_size,
         epochs=epochs,
-        seed=seed
+        seed=seed,
+        tuned=tuned,
+        method_kwargs=method_kwargs,
+        lr=lr
     )
 
     run_id = compute_run_id(config)
-    run_dir = save_run_results(run_id, config, final_metrics, cl_metrics.r_matrix, timing_memory)
+    run_dir = save_run_results(
+        run_id,
+        config,
+        final_metrics,
+        cl_metrics.r_matrix,
+        timing_memory,
+        predictions=predictions_payload,
+        r_matrix_bal_acc=cl_metrics_bal_acc.r_matrix
+    )
     register_run(run_id, {
         "config": config,
         "macro_f1": final_metrics["macro_f1"],
+        "raw_accuracy": final_metrics.get("raw_accuracy", np.nan),
+        "balanced_accuracy": final_metrics.get("balanced_accuracy", np.nan),
         "bwt": final_metrics["bwt"],
         "misalignment_recall": final_metrics.get("misalignment_recall", np.nan),
-        "rubbing_recall": final_metrics.get("rubbing_recall", np.nan)
+        "rubbing_recall": final_metrics.get("rubbing_recall", np.nan),
+        "held_out_pumps": final_metrics["held_out_pumps"],
+        "n_test_per_class": final_metrics.get("n_test_per_class", {})
     })
 
     print("\n" + "=" * 80)

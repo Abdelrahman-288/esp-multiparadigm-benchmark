@@ -1,0 +1,236 @@
+{
+  "method": "scil",
+  "best_val_macro_f1": 0.39905773524720894,
+  "best_config": {
+    "entropy_thresh": 1.635400655639983,
+    "lr": 0.00011551186209731003,
+    "epochs": 27
+  },
+  "n_trials": 20,
+  "all_trials": [
+    {
+      "trial": 1,
+      "val_macro_f1": 0.09640171858216968,
+      "config": {
+        "entropy_thresh": 1.249080237694725,
+        "lr": 0.007969454818643935,
+        "epochs": 20
+      },
+      "status": "OK",
+      "elapsed_sec": 18.018134355545044
+    },
+    {
+      "trial": 2,
+      "val_macro_f1": 0.05926523297491039,
+      "config": {
+        "entropy_thresh": 2.0593820005455385,
+        "lr": 0.0015620693675639863,
+        "epochs": 28
+      },
+      "status": "OK",
+      "elapsed_sec": 26.179203748703003
+    },
+    {
+      "trial": 3,
+      "val_macro_f1": 0.3900603060858452,
+      "config": {
+        "entropy_thresh": 0.6999498316360058,
+        "lr": 0.0008288916866885145,
+        "epochs": 30
+      },
+      "status": "OK",
+      "elapsed_sec": 26.80954384803772
+    },
+    {
+      "trial": 4,
+      "val_macro_f1": 0.26120186120186123,
+      "config": {
+        "entropy_thresh": 1.7022300234864176,
+        "lr": 0.0026070247583707684,
+        "epochs": 30
+      },
+      "status": "OK",
+      "elapsed_sec": 27.05190348625183
+    },
+    {
+      "trial": 5,
+      "val_macro_f1": 0.15284624114321144,
+      "config": {
+        "entropy_thresh": 2.4398197043239884,
+        "lr": 0.004622589001020831,
+        "epochs": 15
+      },
+      "status": "OK",
+      "elapsed_sec": 13.41949200630188
+    },
+    {
+      "trial": 6,
+      "val_macro_f1": 0.17990529623123896,
+      "config": {
+        "entropy_thresh": 0.5015575316820287,
+        "lr": 0.0096476850757201,
+        "epochs": 10
+      },
+      "status": "OK",
+      "elapsed_sec": 9.21232271194458
+    },
+    {
+      "trial": 7,
+      "val_macro_f1": 0.1904405676562868,
+      "config": {
+        "entropy_thresh": 1.1084844859190754,
+        "lr": 0.0011207606211860567,
+        "epochs": 21
+      },
+      "status": "OK",
+      "elapsed_sec": 18.622990369796753
+    },
+    {
+      "trial": 8,
+      "val_macro_f1": 0.13557059458815612,
+      "config": {
+        "entropy_thresh": 0.5461248500828315,
+        "lr": 0.0011208547084229376,
+        "epochs": 19
+      },
+      "status": "OK",
+      "elapsed_sec": 16.406311511993408
+    },
+    {
+      "trial": 9,
+      "val_macro_f1": 0.04201680672268907,
+      "config": {
+        "entropy_thresh": 0.5933313264272309,
+        "lr": 0.008861577452533072,
+        "epochs": 24
+      },
+      "status": "OK",
+      "elapsed_sec": 20.635122537612915
+    },
+    {
+      "trial": 10,
+      "val_macro_f1": 0.08727440747988693,
+      "config": {
+        "entropy_thresh": 1.4121399684340719,
+        "lr": 0.0037183641805732083,
+        "epochs": 28
+      },
+      "status": "OK",
+      "elapsed_sec": 24.64324641227722
+    },
+    {
+      "trial": 11,
+      "val_macro_f1": 0.17998064324002383,
+      "config": {
+        "entropy_thresh": 1.2649239825343255,
+        "lr": 0.009256818992066877,
+        "epochs": 12
+      },
+      "status": "OK",
+      "elapsed_sec": 10.94044017791748
+    },
+    {
+      "trial": 12,
+      "val_macro_f1": 0.14130551740598576,
+      "config": {
+        "entropy_thresh": 2.219880813472641,
+        "lr": 0.0022941144328644,
+        "epochs": 18
+      },
+      "status": "OK",
+      "elapsed_sec": 15.805489301681519
+    },
+    {
+      "trial": 13,
+      "val_macro_f1": 0.08416289592760182,
+      "config": {
+        "entropy_thresh": 0.630103185970559,
+        "lr": 0.007902619549708232,
+        "epochs": 23
+      },
+      "status": "OK",
+      "elapsed_sec": 19.67264413833618
+    },
+    {
+      "trial": 14,
+      "val_macro_f1": 0.3314064253826453,
+      "config": {
+        "entropy_thresh": 2.1167946962329225,
+        "lr": 0.0004066563313514797,
+        "epochs": 30
+      },
+      "status": "OK",
+      "elapsed_sec": 25.796785354614258
+    },
+    {
+      "trial": 15,
+      "val_macro_f1": 0.3961395096739539,
+      "config": {
+        "entropy_thresh": 0.961787651244298,
+        "lr": 0.0003034247005811288,
+        "epochs": 16
+      },
+      "status": "OK",
+      "elapsed_sec": 13.560689449310303
+    },
+    {
+      "trial": 16,
+      "val_macro_f1": 0.21964001789913642,
+      "config": {
+        "entropy_thresh": 1.7199933155652418,
+        "lr": 0.00463863097239728,
+        "epochs": 12
+      },
+      "status": "OK",
+      "elapsed_sec": 9.913142681121826
+    },
+    {
+      "trial": 17,
+      "val_macro_f1": 0.09146583772094653,
+      "config": {
+        "entropy_thresh": 2.318640804157564,
+        "lr": 0.00032927591344236165,
+        "epochs": 17
+      },
+      "status": "OK",
+      "elapsed_sec": 14.237008333206177
+    },
+    {
+      "trial": 18,
+      "val_macro_f1": 0.23306470645422983,
+      "config": {
+        "entropy_thresh": 2.010722820635305,
+        "lr": 0.0007084541505250235,
+        "epochs": 19
+      },
+      "status": "OK",
+      "elapsed_sec": 16.26283574104309
+    },
+    {
+      "trial": 19,
+      "val_macro_f1": 0.39905773524720894,
+      "config": {
+        "entropy_thresh": 1.635400655639983,
+        "lr": 0.00011551186209731003,
+        "epochs": 27
+      },
+      "status": "OK",
+      "elapsed_sec": 23.375476598739624
+    },
+    {
+      "trial": 20,
+      "val_macro_f1": 0.27828229885455785,
+      "config": {
+        "entropy_thresh": 2.050265646722229,
+        "lr": 0.007568292060167619,
+        "epochs": 13
+      },
+      "status": "OK",
+      "elapsed_sec": 11.20807933807373
+    }
+  ],
+  "tuning_seed": 42,
+  "protocol": "P2",
+  "fold_id": 0,
+  "note": "Val set from training pumps only. Test pumps never used."
+}

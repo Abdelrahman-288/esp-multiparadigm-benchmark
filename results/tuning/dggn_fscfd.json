@@ -1,0 +1,257 @@
+{
+  "method": "dggn_fscfd",
+  "best_val_macro_f1": 0.7047411282984533,
+  "best_config": {
+    "alpha_coarse": 0.27895816367992465,
+    "beta_fine": 0.740207757473785,
+    "lr": 0.003804968634158323,
+    "epochs": 14
+  },
+  "n_trials": 20,
+  "all_trials": [
+    {
+      "trial": 1,
+      "val_macro_f1": 0.6118311678227035,
+      "config": {
+        "alpha_coarse": 0.4370861069626263,
+        "beta_fine": 0.9556428757689246,
+        "lr": 0.0029106359131330704,
+        "epochs": 30
+      },
+      "status": "OK",
+      "elapsed_sec": 50.33304524421692
+    },
+    {
+      "trial": 2,
+      "val_macro_f1": 0.581839507056371,
+      "config": {
+        "alpha_coarse": 0.24041677639819287,
+        "beta_fine": 0.2403950683025824,
+        "lr": 0.00013066739238053285,
+        "epochs": 30
+      },
+      "status": "OK",
+      "elapsed_sec": 34.34401202201843
+    },
+    {
+      "trial": 3,
+      "val_macro_f1": 0.41588586485159756,
+      "config": {
+        "alpha_coarse": 0.6410035105688879,
+        "beta_fine": 0.737265320016441,
+        "lr": 0.00010994335574766199,
+        "epochs": 11
+      },
+      "status": "OK",
+      "elapsed_sec": 8.974342346191406
+    },
+    {
+      "trial": 4,
+      "val_macro_f1": 0.46577689065810407,
+      "config": {
+        "alpha_coarse": 0.7497988950401423,
+        "beta_fine": 0.9446974381141752,
+        "lr": 0.00010035927878780911,
+        "epochs": 30
+      },
+      "status": "OK",
+      "elapsed_sec": 25.933679342269897
+    },
+    {
+      "trial": 5,
+      "val_macro_f1": 0.5620778468691217,
+      "config": {
+        "alpha_coarse": 0.6557333586649449,
+        "beta_fine": 0.6504878444394528,
+        "lr": 0.00010330768043240415,
+        "epochs": 26
+      },
+      "status": "OK",
+      "elapsed_sec": 22.065741062164307
+    },
+    {
+      "trial": 6,
+      "val_macro_f1": 0.5259040662530676,
+      "config": {
+        "alpha_coarse": 0.5722971942325502,
+        "beta_fine": 0.45987487454373,
+        "lr": 0.00012397420340784152,
+        "epochs": 25
+      },
+      "status": "OK",
+      "elapsed_sec": 28.614938974380493
+    },
+    {
+      "trial": 7,
+      "val_macro_f1": 0.45614847330927755,
+      "config": {
+        "alpha_coarse": 0.3094942063872738,
+        "beta_fine": 0.18154579107953872,
+        "lr": 0.0017249321573179,
+        "epochs": 21
+      },
+      "status": "OK",
+      "elapsed_sec": 44.156301498413086
+    },
+    {
+      "trial": 8,
+      "val_macro_f1": 0.5712230548968085,
+      "config": {
+        "alpha_coarse": 0.5628109945722505,
+        "beta_fine": 0.6331731119758383,
+        "lr": 0.0001238513729886094,
+        "epochs": 28
+      },
+      "status": "OK",
+      "elapsed_sec": 53.93036723136902
+    },
+    {
+      "trial": 9,
+      "val_macro_f1": 0.5392624711081241,
+      "config": {
+        "alpha_coarse": 0.7122767847290017,
+        "beta_fine": 0.5054493267725887,
+        "lr": 0.00010629918194937652,
+        "epochs": 23
+      },
+      "status": "OK",
+      "elapsed_sec": 39.237879514694214
+    },
+    {
+      "trial": 10,
+      "val_macro_f1": 0.5574656925295902,
+      "config": {
+        "alpha_coarse": 0.827557613304815,
+        "beta_fine": 0.3741523922560336,
+        "lr": 0.0001567993391672301,
+        "epochs": 29
+      },
+      "status": "OK",
+      "elapsed_sec": 45.171616554260254
+    },
+    {
+      "trial": 11,
+      "val_macro_f1": 0.6335592748110187,
+      "config": {
+        "alpha_coarse": 0.31692291942341055,
+        "beta_fine": 0.7149371669429124,
+        "lr": 0.0016595613641357263,
+        "epochs": 17
+      },
+      "status": "OK",
+      "elapsed_sec": 27.807064533233643
+    },
+    {
+      "trial": 12,
+      "val_macro_f1": 0.699182043252252,
+      "config": {
+        "alpha_coarse": 0.13094966900369656,
+        "beta_fine": 0.9183883618709039,
+        "lr": 0.00032927591344236165,
+        "epochs": 17
+      },
+      "status": "OK",
+      "elapsed_sec": 33.68067932128906
+    },
+    {
+      "trial": 13,
+      "val_macro_f1": 0.5213405520310891,
+      "config": {
+        "alpha_coarse": 0.7798252692858872,
+        "beta_fine": 0.48264028704212025,
+        "lr": 0.00026054534945804014,
+        "epochs": 13
+      },
+      "status": "OK",
+      "elapsed_sec": 14.979574203491211
+    },
+    {
+      "trial": 14,
+      "val_macro_f1": 0.6069963061109772,
+      "config": {
+        "alpha_coarse": 0.26636900997297436,
+        "beta_fine": 0.9726261649881027,
+        "lr": 0.0035503048581283078,
+        "epochs": 11
+      },
+      "status": "OK",
+      "elapsed_sec": 12.00513505935669
+    },
+    {
+      "trial": 15,
+      "val_macro_f1": 0.6303174599828203,
+      "config": {
+        "alpha_coarse": 0.45563521240163296,
+        "beta_fine": 0.9339929792144148,
+        "lr": 0.00284802627542252,
+        "epochs": 24
+      },
+      "status": "OK",
+      "elapsed_sec": 19.589897871017456
+    },
+    {
+      "trial": 16,
+      "val_macro_f1": 0.5470130008952312,
+      "config": {
+        "alpha_coarse": 0.17964325184672755,
+        "beta_fine": 0.27638457617723067,
+        "lr": 0.00012315571723666037,
+        "epochs": 17
+      },
+      "status": "OK",
+      "elapsed_sec": 13.853355407714844
+    },
+    {
+      "trial": 17,
+      "val_macro_f1": 0.46147685017654055,
+      "config": {
+        "alpha_coarse": 0.8600804638103362,
+        "beta_fine": 0.7725880991236428,
+        "lr": 0.001200561092619211,
+        "epochs": 22
+      },
+      "status": "OK",
+      "elapsed_sec": 18.328927755355835
+    },
+    {
+      "trial": 18,
+      "val_macro_f1": 0.511955355963203,
+      "config": {
+        "alpha_coarse": 0.2268318024772864,
+        "beta_fine": 0.8219772826786357,
+        "lr": 0.00014096175149815865,
+        "epochs": 16
+      },
+      "status": "OK",
+      "elapsed_sec": 12.99679708480835
+    },
+    {
+      "trial": 19,
+      "val_macro_f1": 0.6942049318252784,
+      "config": {
+        "alpha_coarse": 0.4810613326357327,
+        "beta_fine": 0.45539336635801275,
+        "lr": 0.0003863459370720673,
+        "epochs": 20
+      },
+      "status": "OK",
+      "elapsed_sec": 12.860167741775513
+    },
+    {
+      "trial": 20,
+      "val_macro_f1": 0.7047411282984533,
+      "config": {
+        "alpha_coarse": 0.27895816367992465,
+        "beta_fine": 0.740207757473785,
+        "lr": 0.003804968634158323,
+        "epochs": 14
+      },
+      "status": "OK",
+      "elapsed_sec": 7.501802444458008
+    }
+  ],
+  "tuning_seed": 42,
+  "protocol": "P2",
+  "fold_id": 0,
+  "note": "Val set from training pumps only. Test pumps never used."
+}

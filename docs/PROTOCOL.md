@@ -83,3 +83,27 @@ Every algorithm run and reported must carry one of three strict fidelity labels:
 - **P7 (Per-Pump Few-Shot Calibration)**: Evaluating fast adaptation using few unlabeled/labeled exemplars from target pump.
 
 *Strict Isolation Rule:* Scalers, normalizers, resampling, and hyperparameter tuning MUST be fitted exclusively on current training folds. Never compute global statistics over the whole dataset.
+
+---
+
+## 6. LOPO Pooling, Statistical Testing & Tuning Rules (Version 1.1.0 Update)
+
+### 6.1 Frozen Primary Metric & Stage-0 Isolation
+- The frozen primary metric is **Macro-F1 at the final stage ($S_K$)** evaluated across all classes present in the test set.
+- `StageWiseScaler` is fitted strictly on Stage 0 training data only, with zero look-ahead to future stages or validation/test pumps.
+
+### 6.2 P3 (LOPO) Pooling Rule
+- Misalignment (70 samples total) exists **only** in Pump 4 (52 samples) and Pump 9 (18 samples).
+- In P3 (11 Leave-One-Pump-Out folds):
+  1. **Per-fold evaluation:** For the 9 folds where Misalignment is absent from the held-out pump, Misalignment recall is strictly `NaN` (masked, never `0.0` or `1.0`).
+  2. **Pooled LOPO evaluation:** Because each of the 11 folds holds out a disjoint pump, pooling `predictions.npz` (`y_true`, `y_pred`) across all 11 folds yields an exact out-of-sample prediction for every one of the 6,032 ESPset samples, enabling per-class recall computation over **all 70 Misalignment samples** and **all 290 Rubbing samples** without double counting. Both per-fold and pooled values are reported.
+
+### 6.3 Pump-Level Bootstrap & Non-Parametric Significance Testing
+- Observations within a physical pump (`esp_id`) are correlated; therefore, **bootstrap 95% confidence intervals (2,000 resamples) resample over independent pump/fold blocks**, never over individual rows.
+- Seeds within each fold are averaged first to form one independent block score per `(method, fold_id)`.
+- Pairwise comparisons use **paired Wilcoxon signed-rank tests** with **Holm-Bonferroni** correction, alongside the **Friedman omnibus test** across all methods.
+- Block counts ($N = 4$ for P2; $N = 11$ for P3) are always reported explicitly. When $N < 6$ (low power, e.g., P2's minimum two-sided Wilcoxon $p = 0.125$) or when CIs overlap / corrected $p \ge 0.05$, differences are reported as **"not distinguishable"**.
+
+### 6.4 Fair Hyperparameter Tuning Budget
+- Every method receives an equal budget of **20 random-search trials** tuned strictly on training-pump validation splits (`val_indices`).
+- Objective: validation Macro-F1 over classes defined in validation, with a guard rejecting configurations that predict a single class. Tuned configurations are frozen to `results/tuning/<method>.json` prior to any test evaluation.

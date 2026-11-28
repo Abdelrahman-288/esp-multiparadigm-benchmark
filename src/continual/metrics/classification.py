@@ -79,9 +79,12 @@ def compute_classification_metrics(
 
     # Confusion matrix over all_classes
     cm = confusion_matrix(y_true, y_pred, labels=all_classes)
+    raw_accuracy = float(np.mean(y_true == y_pred)) if len(y_true) > 0 else np.nan
+    n_test_per_class = {CLASS_NAMES[c_id]: int(support[idx]) for idx, c_id in enumerate(all_classes)}
 
     return {
         "macro_f1": macro_f1,
+        "raw_accuracy": raw_accuracy,
         "balanced_accuracy": bal_acc,
         "mcc": mcc,
         "misalignment_recall": per_class_recall.get("Misalignment", np.nan),
@@ -90,5 +93,6 @@ def compute_classification_metrics(
         "per_class_recall": per_class_recall,
         "per_class_precision": per_class_precision,
         "confusion_matrix": cm.tolist(),
-        "support": support.tolist()
+        "support": support.tolist(),
+        "n_test_per_class": n_test_per_class
     }

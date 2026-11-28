@@ -1,0 +1,14 @@
+# Step 5: S2 class-order robustness (incl. Misalignment-first).
+# Methods: the 8 best non-bound methods by P3 pooled Macro-F1 under tuned OR default settings
+# (union = 9: icarl, gdumb, lucir, er, balanced_er, der_plus, asbr_cl, scil, dggn_fscfd) + joint/finetune references.
+methods: [joint, finetune, icarl, gdumb, lucir, er, balanced_er, dggn_fscfd, der_plus, asbr_cl, scil]
+protocols: [P2]
+protocol_folds:
+  P2: [0, 1, 2, 3]
+scenarios: [S2_misalignment_first, S2_single_class_5stages, S2_rubbing_first, S2_unbalance_first, S2_inverted]
+modality: "tabular"
+imbalance_strategies: ["none"]
+buffer_sizes: [50]
+epochs: 15   # ignored for tuned runs: each method uses its tuned epochs
+tuned: true  # Step-3 tuned HPs (primary setting, decided 2026-11-28)
+seeds: [42, 66, 2024, 3407, 6546]

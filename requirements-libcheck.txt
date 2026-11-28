@@ -1,0 +1,30 @@
+# Separate environment for the library-ER cross-check (scripts/er_library_check.py).
+# Install order (Python 3.8, Windows):
+#   1) torch==2.4.1 torchvision==0.19.1 from https://download.pytorch.org/whl/cpu
+#   2) pip install --no-deps avalanche-lib==0.6.0
+#   3) pip install -r requirements-libcheck.txt
+# avalanche-lib is installed with --no-deps because its dependency qpsolvers[open_source_solvers]
+# pulls jaxopt -> jaxlib, which has no Python 3.8 Windows wheel. Avalanche only needs base qpsolvers
+# (imported by its GEM plugin, which ER does not use), so the solver extras are left out.
+
+# Avalanche 0.6.0 runtime dependencies (without solver extras)
+typing-extensions>=4.6.0
+psutil
+gputil
+matplotlib
+pytorchcv
+wandb
+tensorboard>=1.15
+tqdm
+torchmetrics
+gdown
+qpsolvers
+dill
+packaging
+
+# Our data, split and metric code
+numpy==1.24.4
+pandas==2.0.3
+scikit-learn==1.3.2
+scipy==1.10.1
+pyyaml

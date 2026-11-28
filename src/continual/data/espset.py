@@ -173,7 +173,16 @@ def get_espset_dataloader(
     num_workers: int = 0,
     drop_last: bool = False
 ) -> DataLoader:
-    """Builds standard PyTorch DataLoader."""
+    """Builds standard PyTorch DataLoader.
+
+    Training loaders (shuffle=True) drop the last batch only when it would hold exactly 1 sample:
+    the models use BatchNorm, which cannot train on a batch of 1. Because the data is reshuffled every
+    epoch, a different single sample is skipped each epoch. Any run this changes would previously have
+    crashed, so no completed run is affected.
+    """
+    n = len(dataset)
+    if shuffle and not drop_last and n > batch_size and n % batch_size == 1:
+        drop_last = True
     return DataLoader(
         dataset,
         batch_size=batch_size,

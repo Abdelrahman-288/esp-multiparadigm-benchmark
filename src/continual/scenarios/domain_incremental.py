@@ -56,3 +56,14 @@ class DomainIncrementalScenario:
 
     def __getitem__(self, idx: int) -> StageData:
         return self.stages[idx]
+
+
+def get_s3_scenario(fold: Fold, labels: np.ndarray, esp_ids: np.ndarray, n_groups: int = 3) -> DomainIncrementalScenario:
+    """S3: domain-incremental over the fold's TRAINING pumps.
+
+    Training pumps (sorted by esp_id) are split into `n_groups` contiguous groups, one per stage.
+    Test pumps are never part of any stage, so the fold's pump-level isolation is preserved.
+    """
+    train_pumps = sorted(int(p) for p in np.unique(esp_ids[fold.train_indices]))
+    groups = [g.tolist() for g in np.array_split(np.array(train_pumps), min(n_groups, len(train_pumps)))]
+    return DomainIncrementalScenario(fold, labels, esp_ids, groups, scenario_id="S3")

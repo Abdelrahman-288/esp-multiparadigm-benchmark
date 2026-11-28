@@ -1,0 +1,26 @@
+# Step 2: Proper Balanced Upper Bounds (Joint & Cumulative x 3 Balancing Modes + Unweighted)
+# Note: 'none' runs will be skipped automatically if already completed in Step 1.
+
+methods:
+  - "joint"
+  - "cumulative"
+
+protocols:
+  - "P2"
+  - "P3"
+
+protocol_folds:
+  P2: [0, 1, 2, 3]
+  P3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+scenario: "S1"
+modality: "tabular"
+imbalance_strategies:
+  - "none"
+  - "balanced_ce"
+  - "balanced_sampler"
+  - "balanced_both"
+
+buffer_sizes: [50]
+epochs: 15
+seeds: [42, 66, 2024, 3407, 6546]

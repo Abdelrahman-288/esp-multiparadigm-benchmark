@@ -45,6 +45,7 @@ class BaseCLStrategy(ABC):
         self.model.eval()
         all_preds = []
         all_targets = []
+        all_logits = []
 
         with torch.no_grad():
             for batch in data_loader:
@@ -61,9 +62,12 @@ class BaseCLStrategy(ABC):
                 preds = torch.argmax(logits, dim=-1)
                 all_preds.extend(preds.cpu().numpy().tolist())
                 all_targets.extend(y.cpu().numpy().tolist())
+                all_logits.append(logits.cpu().numpy())
 
-        y_true = np.array(all_targets)
-        y_pred = np.array(all_preds)
+        y_true = np.array(all_targets, dtype=np.int64)
+        y_pred = np.array(all_preds, dtype=np.int64)
+        logits_arr = np.concatenate(all_logits, axis=0) if all_logits else np.empty((0, 5), dtype=np.float32)
+        self.last_eval_outputs = {"y_true": y_true, "y_pred": y_pred, "logits": logits_arr}
 
         return compute_classification_metrics(y_true, y_pred, all_classes=active_classes)
 
