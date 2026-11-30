@@ -1,6 +1,5 @@
 # Step 5: protocol comparison on S1. P4 = leave-3-pumps-out (5 repeats), P5_25pct = 25% low-data.
-# P7 (few-shot pump adaptation) is intentionally excluded: run_experiment does not yet train on
-# the P7 adaptation shots, so a "P7" run would just be P3 on a smaller test set.
+# P7 (few-shot pump adaptation) has its own grid: step5_p7.yaml.
 methods: [joint, finetune, icarl, gdumb, lucir, er, balanced_er, dggn_fscfd, der_plus, asbr_cl, scil]
 protocols: [P4, P5_25pct]
 protocol_folds:

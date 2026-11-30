@@ -63,8 +63,12 @@ def run_experiment(
     smoke: bool = False,
     tuned: bool = False,
     method_kwargs: Optional[Dict[str, Any]] = None,
+    adapt_steps: int = 100,
+    adapt_lr: float = 1e-3,
+    adapt_anchor_per_class: int = 5,
     device: str = "cuda" if torch.cuda.is_available() else "cpu"
 ):
+    is_p7 = protocol.startswith("P7")
     if smoke:
         epochs = 2
         batch_size = 32
@@ -127,6 +131,20 @@ def run_experiment(
         leak_audit = audit_fold_leakage(fold, esp_ids)
         if leak_audit["is_pump_leaked"]:
             raise RuntimeError(f"CRITICAL: Pump leakage detected in {protocol} fold {fold_id}: {leak_audit}")
+
+    # P7: the adaptation shots come from the target pump by design, so the generic audit does
+    # not apply. Check instead: no target pump in training, shots and test disjoint, shots
+    # only from the target pump.
+    if is_p7:
+        train_p = set(esp_ids[fold.train_indices].tolist())
+        test_p = set(esp_ids[fold.test_indices].tolist())
+        shot_p = set(esp_ids[fold.val_indices].tolist())
+        overlap = np.intersect1d(fold.val_indices, fold.test_indices)
+        if train_p & test_p or len(overlap) > 0 or not shot_p <= test_p:
+            raise RuntimeError(
+                f"CRITICAL: P7 split invalid in fold {fold_id}: train&test pumps={sorted(train_p & test_p)}, "
+                f"shot/test overlap={len(overlap)}, shot pumps={sorted(shot_p)}, test pumps={sorted(test_p)}"
+            )
 
     # 3. Build Scenario
     if scenario_type == "S1":
@@ -260,7 +278,44 @@ def run_experiment(
     all_test_y = labels[fold.test_indices]
     final_te_ds = ESPsetDataset(all_test_x, all_test_y)
     final_te_loader = get_espset_dataloader(final_te_ds, batch_size=batch_size, shuffle=False)
+
+    # 6a. P7: score the target pump before adaptation, then calibrate on the shots.
+    # Both scores use the same test samples (shots excluded), so the gain is a paired comparison.
+    pre_adapt = None
+    adapt_info: Dict[str, Any] = {}
+    if is_p7:
+        pre_adapt = strategy.evaluate(final_te_loader, active_classes=list(range(5)))
+        shot_x = transform_x(x_data[fold.val_indices])
+        shot_y = labels[fold.val_indices]
+        # Anchor: `adapt_anchor_per_class` samples of every class from the training pumps
+        # (already seen in training, so no leakage) so the head does not learn which classes
+        # are absent on the target pump.
+        anchor_rng = np.random.RandomState(seed + fold_id)
+        train_y = labels[fold.train_indices]
+        anchor_idx = []
+        for c in np.unique(train_y):
+            c_idx = fold.train_indices[train_y == c]
+            anchor_idx.extend(anchor_rng.choice(c_idx, size=min(adapt_anchor_per_class, len(c_idx)), replace=False).tolist())
+        anchor_idx = np.array(anchor_idx, dtype=np.int64)
+        anchor_x = transform_x(x_data[anchor_idx]) if len(anchor_idx) else None
+        anchor_y = labels[anchor_idx] if len(anchor_idx) else None
+        cost_tracker.start_stage()
+        adapt_info = strategy.adapt_few_shot(shot_x, shot_y, steps=adapt_steps, lr=adapt_lr,
+                                             anchor_x=anchor_x, anchor_y=anchor_y)
+        total_train_time += cost_tracker.stop_stage(num_stages)
+        adapt_info["n_shots"] = int(len(shot_y))
+        adapt_info["shots_per_class"] = {int(c): int(n) for c, n in zip(*np.unique(shot_y, return_counts=True))}
+        adapt_info["n_anchor"] = int(len(anchor_idx))
+        print(f"  --> P7 adaptation on {len(shot_y)} target-pump shots {adapt_info['shots_per_class']} "
+              f"+ {len(anchor_idx)} training-pump anchor samples: {adapt_info}")
+
     final_metrics = strategy.evaluate(final_te_loader, active_classes=list(range(5)))
+    if pre_adapt is not None:
+        for key in ["macro_f1", "balanced_accuracy", "misalignment_recall", "rubbing_recall"]:
+            if key in pre_adapt:
+                final_metrics[f"pre_adapt_{key}"] = pre_adapt[key]
+        final_metrics["adapt_gain_macro_f1"] = final_metrics["macro_f1"] - pre_adapt["macro_f1"]
+        final_metrics["adaptation"] = adapt_info
     test_outputs = getattr(strategy, "last_eval_outputs", None)
     predictions_payload = None
     if test_outputs is not None:
@@ -272,8 +327,9 @@ def run_experiment(
             "esp_ids": esp_ids[fold.test_indices]
         }
 
-    # Validation evaluation (strictly on training-pump val_indices)
-    if len(fold.val_indices) > 0:
+    # Validation evaluation (strictly on training-pump val_indices).
+    # Skipped for P7: there val_indices are the target-pump shots the model was just trained on.
+    if len(fold.val_indices) > 0 and not is_p7:
         val_x = transform_x(x_data[fold.val_indices])
         val_y = labels[fold.val_indices]
         val_ds = ESPsetDataset(val_x, val_y)
@@ -312,7 +368,8 @@ def run_experiment(
         seed=seed,
         tuned=tuned,
         method_kwargs=method_kwargs,
-        lr=lr
+        lr=lr,
+        adaptation={"steps": adapt_steps, "lr": adapt_lr, "anchor_per_class": adapt_anchor_per_class} if is_p7 else None
     )
 
     run_id = compute_run_id(config)
@@ -341,6 +398,9 @@ def run_experiment(
     print(f"RUN COMPLETE: {run_id}")
     print(f"Final Macro-F1: {final_metrics['macro_f1']:.4f} | BWT: {final_metrics['bwt']:.4f} | Forgetting: {final_metrics['forgetting']:.4f}")
     print(f"Misalignment Recall: {final_metrics['misalignment_recall']} | Rubbing Recall: {final_metrics['rubbing_recall']}")
+    if pre_adapt is not None:
+        print(f"P7 before adaptation: Macro-F1 {pre_adapt['macro_f1']:.4f} -> after: {final_metrics['macro_f1']:.4f} "
+              f"(gain {final_metrics['adapt_gain_macro_f1']:+.4f})")
     print(f"Saved results to: {run_dir}")
     print("=" * 80)
 

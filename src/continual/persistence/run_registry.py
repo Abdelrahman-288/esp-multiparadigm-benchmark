@@ -31,7 +31,8 @@ def build_experiment_config(
     seed: int = 42,
     tuned: bool = False,
     method_kwargs: Optional[Dict[str, Any]] = None,
-    lr: Optional[float] = None
+    lr: Optional[float] = None,
+    adaptation: Optional[Dict[str, Any]] = None
 ) -> Dict[str, Any]:
     """Builds a canonical, deterministic configuration dictionary for a benchmark run."""
     dim = 7 if modality == "tabular" else (256 if modality == "spectrum_band" else [5, 128])
@@ -53,6 +54,9 @@ def build_experiment_config(
             cfg["lr"] = float(lr)
     if method_kwargs:
         cfg["method_kwargs"] = method_kwargs
+    # P7 only, so run IDs of all other protocols stay unchanged.
+    if adaptation:
+        cfg["adaptation"] = adaptation
     return cfg
 
 

@@ -172,6 +172,40 @@ class iCaRLStrategy(BaseCLStrategy):
             return torch.empty(0), torch.empty(0, dtype=torch.long)
         return torch.stack(all_x), torch.stack(all_y)
 
+    def adapt_few_shot(
+        self,
+        x: np.ndarray,
+        y: np.ndarray,
+        steps: int = 100,
+        lr: float = 1e-3,
+        anchor_x: Optional[np.ndarray] = None,
+        anchor_y: Optional[np.ndarray] = None,
+    ) -> Dict[str, Any]:
+        """Protocol P7 for iCaRL: it predicts with class means, not the head, so fine-tuning the
+        head would change nothing. Instead each class mean is recomputed from that class's
+        exemplars plus its target-pump shots (each sample weighted equally). Backbone is frozen.
+        The anchor is not needed here: means of classes absent from the shots are left as they
+        are, so nothing teaches the model that those classes are missing on the target pump."""
+        if not self.class_means or len(y) == 0:
+            return super().adapt_few_shot(x, y, steps=steps, lr=lr, anchor_x=anchor_x, anchor_y=anchor_y)
+
+        self.model.eval()
+        x_t = torch.as_tensor(x, dtype=torch.float32, device=self.device)
+        y_arr = np.asarray(y)
+        with torch.no_grad():
+            shot_feats = F.normalize(self.model.extract_features(x_t), p=2, dim=-1)
+            for c in np.unique(y_arr):
+                c = int(c)
+                feats = shot_feats[torch.as_tensor(y_arr == c, device=self.device)]
+                if self.exemplars.get(c):
+                    ex = torch.stack(self.exemplars[c]).to(self.device)
+                    ex_feats = F.normalize(self.model.extract_features(ex), p=2, dim=-1)
+                    feats = torch.cat([ex_feats, feats], dim=0)
+                self.class_means[c] = feats.mean(dim=0)
+                if c not in self.seen_classes:
+                    self.seen_classes.append(c)
+        return {"adapt_steps": 0, "adapt_ncm_classes": int(len(np.unique(y_arr)))}
+
     def evaluate(self, data_loader: DataLoader, active_classes: Optional[List[int]] = None) -> Dict[str, Any]:
         """Inference using Nearest-Class-Mean (NCM) classifier."""
         self.model.eval()

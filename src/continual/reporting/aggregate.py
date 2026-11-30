@@ -92,6 +92,11 @@ def load_single_run(run_dir: Path) -> Optional[Dict[str, Any]]:
             "accuracy": raw_acc,
             "raw_accuracy": raw_acc,
             "balanced_accuracy": metrics.get("balanced_accuracy", np.nan),
+            # P7 only (NaN elsewhere): same test samples scored before few-shot adaptation
+            "pre_adapt_macro_f1": metrics.get("pre_adapt_macro_f1", np.nan),
+            "pre_adapt_misalignment_recall": metrics.get("pre_adapt_misalignment_recall", np.nan),
+            "pre_adapt_rubbing_recall": metrics.get("pre_adapt_rubbing_recall", np.nan),
+            "adapt_gain_macro_f1": metrics.get("adapt_gain_macro_f1", np.nan),
             "train_time_sec": timing_memory.get("total_train_time_sec", np.nan),
             "peak_memory_mb": timing_memory.get("peak_memory_mb", np.nan),
             "inference_latency_ms": timing_memory.get("inference_latency_ms", np.nan),
