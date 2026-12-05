@@ -1,0 +1,18 @@
+# Architecture-based methods on S1 with every protocol the other methods were run on (P7 is in
+# step6_architecture_p7). Needs results/tuning/<method>.json for each (tune.py, same 20-trial search on
+# P2 fold-0 training-pump validation as all other methods). The other methods' runs for the same
+# settings are in step3_tuned (S1 P2/P3) and step5_protocols (P4, P5).
+methods: [dyn_expand, memo, foster, expert_gate]
+protocols: [P2, P3, P4, P5_25pct]
+protocol_folds:
+  P2: [0, 1, 2, 3]
+  P3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  P4: [0, 1, 2, 3, 4]
+  P5_25pct: [0, 1, 2, 3]
+scenario: "S1"
+modality: "tabular"
+imbalance_strategies: ["none"]
+buffer_sizes: [50]
+epochs: 15   # ignored for tuned runs: each method uses its tuned epochs
+tuned: true
+seeds: [42, 66, 2024, 3407, 6546]

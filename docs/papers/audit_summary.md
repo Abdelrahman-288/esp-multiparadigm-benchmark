@@ -1,5 +1,7 @@
 # Step 4: Paper Method Audit Summary
 
+> **Superseded in part (2026-12-06):** this audit was written without the PDFs. For the paper methods see `pdf_audit_2026-12-06.md` (all 6 methods); dggn_fscfd, risca_replay, scil and uciln are now INSPIRED-BY.
+
 > [!IMPORTANT]
 > **Full PDFs for all 6 open-access papers are `PENDING_DOWNLOAD`.**
 > Verification in this audit is based on:

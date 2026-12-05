@@ -1,0 +1,14 @@
+# Architecture methods on P7 (few-shot pump adaptation), same recipe as step5_p7.
+# expert_gate is left out: the shared head-only calibration needs one classifier head, and Expert Gate
+# has one expert per stage behind a gate, so the recipe does not apply to it.
+methods: [dyn_expand, memo, foster]
+protocols: [P7_5shot]
+protocol_folds:
+  P7_5shot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+scenario: "S1"
+modality: "tabular"
+imbalance_strategies: ["none"]
+buffer_sizes: [50]
+epochs: 15
+tuned: true
+seeds: [42, 66, 2024, 3407, 6546]

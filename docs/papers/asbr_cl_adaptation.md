@@ -2,8 +2,8 @@
 
 - **Paper Title:** ASBR-CL: Stage-Aware Balanced Replay for Memory-Limited Continual Fault Diagnosis
 - **Authors:** X. Li and Y. Zhu
-- **Venue:** Sensors, 2026 (Open Access, [PMC13416916](https://pmc.ncbi.nlm.nih.gov/articles/PMC13416916/))
-- **Benchmark Fidelity Label:** `ADAPTED`
+- **Venue:** preprints.org 202606.1071, 15 June 2026 (preprint, not peer-reviewed). The earlier "Sensors / PMC" venue was wrong.
+- **Benchmark Fidelity Label:** `ADAPTED` (confirmed by PDF audit 2026-12-06; the formulation below was written without the PDF: λ_k and the temporal rule are not as described, see pdf_audit_2026-12-06.md)
 
 ---
 

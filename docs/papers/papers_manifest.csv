@@ -1,10 +1,10 @@
 filename,title,authors,year,type,status,fidelity_target
-asbr_cl_2026.pdf,"ASBR-CL: stage-aware balanced replay for memory-limited continual fault diagnosis","Li and Zhu",2026,Open-Access,PENDING_DOWNLOAD,ADAPTED
-dggn_fscfd_2025.pdf,"Few-shot class-incremental fault diagnosis with dual-granularity representations","Yang et al.",2025,Open-Access,PENDING_DOWNLOAD,FAITHFUL_AND_ADAPTED
-risca_replay_2025.pdf,"Continual learning for rotating machinery fault diagnosis with cross-domain variations","Risca, Lourenco, Marreiros",2025,Open-Access,PENDING_DOWNLOAD,ADAPTED
-scil_2026.pdf,"SCIL: streaming class-incremental learning under drift, imbalance and unlabeled data","Li, Malialis, Polycarpou",2026,Open-Access,PENDING_DOWNLOAD,ADAPTED
-uciln_2024.pdf,"UCILN: unsupervised class incremental learning network for cross-domain fault diagnosis","Zhan et al.",2024,Open-Access,PENDING_DOWNLOAD,ADAPTED
-cir_repetition_2023.pdf,"Class-Incremental Learning with Repetition",arXiv,2023,Open-Access,PENDING_DOWNLOAD,ADAPTED
+asbr_cl_2026.pdf,"ASBR-CL: stage-aware balanced replay for memory-limited continual fault diagnosis","Li and Zhu",2026,Open-Access,DOWNLOADED_pdf_folder,ADAPTED
+dggn_fscfd_2025.pdf,"Few-shot class-incremental fault diagnosis with dual-granularity representations","Yang et al.",2025,Open-Access,DOWNLOADED_pdf_folder,INSPIRED-BY
+risca_replay_2025.pdf,"Continual learning for rotating machinery fault diagnosis with cross-domain variations","Risca, Lourenco, Marreiros",2025,Open-Access,DOWNLOADED_pdf_folder,INSPIRED-BY
+scil_2026.pdf,"SCIL: streaming class-incremental learning under drift, imbalance and unlabeled data","Li, Malialis, Polycarpou",2026,Open-Access,DOWNLOADED_pdf_folder,INSPIRED-BY
+uciln_2024.pdf,"UCILN: unsupervised class incremental learning network for cross-domain fault diagnosis","Zhan et al.",2024,Open-Access,PDF_UNREACHABLE_abstract_checked,INSPIRED-BY
+cir_repetition_2023.pdf,"Class-Incremental Learning with Repetition",arXiv,2023,Open-Access,DOWNLOADED_pdf_folder,ADAPTED
 apcsn_2025.pdf,"APCSN",Adv. Eng. Informatics,2025,Closed-Access,WAITING_FOR_USER_PDF,SKIP_UNLESS_PROVIDED
 icils_2024.pdf,"ICILS",Adv. Eng. Informatics,2024,Closed-Access,WAITING_FOR_USER_PDF,SKIP_UNLESS_PROVIDED
 graph_cln_2024.pdf,"Graph Continual Learning Network",AEI / Expert Syst.,2024,Closed-Access,WAITING_FOR_USER_PDF,SKIP_UNLESS_PROVIDED

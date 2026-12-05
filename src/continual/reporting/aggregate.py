@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from src.continual.persistence.run_registry import get_method_fidelity
 from src.continual.utils.paths import get_results_dir
 
 
@@ -58,7 +59,9 @@ def load_single_run(run_dir: Path) -> Optional[Dict[str, Any]]:
             if cm.sum() > 0:
                 raw_acc = float(np.trace(cm) / cm.sum())
 
-        fidelity_label = method_cfg.get("fidelity", "FAITHFUL")
+        # Registry is the source of truth: saved configs keep the label from run time (pre PDF audit).
+        fidelity_label = (get_method_fidelity(method_cfg["name"]) if method_cfg.get("name")
+                          else method_cfg.get("fidelity", "FAITHFUL"))
         held_out = metrics.get("held_out_pumps", [])
         n_test_cls = metrics.get("n_test_per_class", {})
         if not n_test_cls and "support" in metrics:
@@ -78,6 +81,7 @@ def load_single_run(run_dir: Path) -> Optional[Dict[str, Any]]:
             "scenario": scenario_cfg.get("type", "S1"),
             "modality": rep_cfg.get("modality", "tabular"),
             "imbalance_strategy": config.get("imbalance_strategy", "none"),
+            "imbalance_counts": config.get("imbalance_counts", "stage"),
             "buffer_size": config.get("buffer_size", 0),
             "epochs": config.get("epochs", 20),
             "seed": config.get("seed", 42),

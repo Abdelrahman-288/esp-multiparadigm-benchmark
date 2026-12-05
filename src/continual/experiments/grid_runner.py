@@ -35,10 +35,11 @@ def load_tuned_config(method: str, tuning_dir: Path) -> Dict[str, Any]:
 
 
 def run_grid(grid_file: Path, smoke: bool = False, seeds_override: List[int] = None,
-             protocols_override: List[str] = None, tuned: bool = False, shard: str = None):
-    print("=" * 80)
-    print(f"STARTING EXPERIMENT GRID: {grid_file.name} (Mode: {'SMOKE' if smoke else 'FULL'})")
-    print("=" * 80)
+             protocols_override: List[str] = None, tuned: bool = False, shard: str = None, status: bool = False):
+    if not status:
+        print("=" * 80)
+        print(f"STARTING EXPERIMENT GRID: {grid_file.name} (Mode: {'SMOKE' if smoke else 'FULL'})")
+        print("=" * 80)
 
     with open(grid_file, "r", encoding="utf-8") as f:
         grid_cfg = yaml.safe_load(f)
@@ -118,6 +119,9 @@ def run_grid(grid_file: Path, smoke: bool = False, seeds_override: List[int] = N
         run_id = compute_run_id(exp_cfg)
         summary_file = runs_dir / run_id / "SUMMARY.md"
 
+        if status:  # progress report only: count finished runs, execute nothing
+            (skipped_runs if summary_file.exists() else failed_runs).append(run_id)
+            continue
         if summary_file.exists():
             print(f"[{current_run}/{total_runs}] SKIPPING {run_id} (already completed).")
             skipped_runs.append(run_id)
@@ -163,6 +167,12 @@ def run_grid(grid_file: Path, smoke: bool = False, seeds_override: List[int] = N
             with open(logs_dir / f"failure_{run_id}.log", "w", encoding="utf-8") as err_f:
                 err_f.write(trace_str)
 
+    if status:
+        done = len(skipped_runs)
+        pct = 100.0 * done / max(1, total_runs)
+        bar = "#" * int(pct // 5) + "-" * (20 - int(pct // 5))
+        print(f"{grid_file.stem:<30} [{bar}] {done:>5}/{total_runs:<5} done ({pct:5.1f}%), {len(failed_runs)} to go")
+        return
     print("\n" + "=" * 80)
     print("GRID EXECUTION COMPLETED")
     print(f"Total: {total_runs} | Completed: {len(completed_runs)} | Skipped: {len(skipped_runs)} | Failed: {len(failed_runs)}")
@@ -191,15 +201,19 @@ def run_grid(grid_file: Path, smoke: bool = False, seeds_override: List[int] = N
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--grid", type=str, default="configs/continual/grids/screening.yaml", help="Path to grid YAML")
+    parser.add_argument("--grid", type=str, nargs="+", default=["configs/continual/grids/screening.yaml"],
+                        help="Path(s) to grid YAML")
     parser.add_argument("--smoke", action="store_true", help="Run tiny smoke test across grid")
     parser.add_argument("--seeds", type=int, nargs="+", default=None, help="Optional seed override list")
     parser.add_argument("--protocols", type=str, nargs="+", default=None, help="Optional protocol override list")
     parser.add_argument("--shard", type=str, default=None, help="Run only shard i of n, written i/n (e.g. 0/3)")
     parser.add_argument("--tuned", action="store_true", help="Use Step-3 best configs from results/tuning/<method>.json")
+    parser.add_argument("--status", action="store_true", help="Only report how many runs of each grid are finished")
     args = parser.parse_args()
 
-    grid_p = Path(args.grid)
-    if not grid_p.exists():
-        grid_p = repo_root / args.grid
-    run_grid(grid_p, smoke=args.smoke, seeds_override=args.seeds, protocols_override=args.protocols, tuned=args.tuned, shard=args.shard)
+    for g in args.grid:
+        grid_p = Path(g)
+        if not grid_p.exists():
+            grid_p = repo_root / g
+        run_grid(grid_p, smoke=args.smoke, seeds_override=args.seeds, protocols_override=args.protocols,
+                 tuned=args.tuned, shard=args.shard, status=args.status)

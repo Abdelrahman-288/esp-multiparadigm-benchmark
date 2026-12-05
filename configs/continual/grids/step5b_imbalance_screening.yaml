@@ -1,5 +1,7 @@
 # Step 5B: Imbalance Strategy Screening
-# 3 CL methods × tabular × P2 all folds × P3 all folds × 2 seeds × 8 strategies
+# 3 CL methods × tabular × P2 all folds × P3 all folds × 2 seeds × 7 strategies = 630 runs (tuned HPs)
+# class_weighted is not listed: it runs the same code as balanced_ce (inverse-frequency CE weights, run_experiment.py).
+# ER count-based strategies use stage + replay-memory class counts (PROTOCOL 6.5); their run IDs carry imbalance_counts.
 # Purpose: Rank imbalance strategies for the benchmark appendix
 
 methods:
@@ -23,11 +25,11 @@ imbalance_strategies:
   - "balanced_ce"
   - "balanced_sampler"
   - "balanced_both"
-  - "class_weighted"
   - "focal"
   - "effective_number"
   - "ldam"
 
 buffer_sizes: [50]
-epochs: 15
+epochs: 15   # ignored for tuned runs: each method uses its tuned epochs
+tuned: true  # same Step-3 HPs as the main results (tuned with imbalance "none")
 seeds: [42, 6546]

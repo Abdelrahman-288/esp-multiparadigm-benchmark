@@ -109,6 +109,7 @@ def main():
             "P3_pooled_seeds": len(gp), "P3_runs": len(g3),
             "P3_forgetting": g3.forgetting.mean(), "P3_bwt": g3.bwt.mean(),
             "train_time_s": g3.train_time_sec.mean(), "peak_mem_mb": g3.peak_memory_mb.mean(),
+            "latency_ms": g3.inference_latency_ms.mean(),
         })
     out = pd.DataFrame(rows)
 
@@ -163,15 +164,15 @@ def main():
         "then mean +/- std over seeds. P2 = mean +/- std over folds x seeds. Forgetting/BWT, time and memory are "
         "per-run means on P3. Tests: paired Wilcoxon on the 11 P3 pump blocks, Holm-corrected within each column.", "",
         "| # | Method | Fidelity | P3 pooled Macro-F1 | P2 Macro-F1 | Misalign. recall | Rubbing recall "
-        "| Forgetting | BWT | Time/run (s) | Peak mem (MB) | vs ER | vs DER++ | seeds |",
-        "|--:|:--|:--|--:|--:|--:|--:|--:|--:|--:|--:|:--|:--|--:|",
+        "| Forgetting | BWT | Time/run (s) | Peak mem (MB) | Latency (ms/sample) | vs ER | vs DER++ | seeds |",
+        "|--:|:--|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|:--|:--|--:|",
     ]
     for i, r in out.iterrows():
         lines.append(
             f"| {i + 1} | {r.method} | {r.fidelity} | {ms(r.P3_pooled_f1_mean, r.P3_pooled_f1_std)} | "
             f"{ms(r.P2_f1_mean, r.P2_f1_std)} | {ms(r.P3_mis_recall_mean, r.P3_mis_recall_std)} | "
             f"{ms(r.P3_rub_recall_mean, r.P3_rub_recall_std)} | {num(r.P3_forgetting, '.3f')} | "
-            f"{num(r.P3_bwt, '+.3f')} | {num(r.train_time_s, '.1f')} | {num(r.peak_mem_mb, '.0f')} | "
+            f"{num(r.P3_bwt, '+.3f')} | {num(r.train_time_s, '.1f')} | {num(r.peak_mem_mb, '.0f')} | {num(r.latency_ms, '.2f')} | "
             f"{r.vs_ER} | {r.vs_DERpp} | {int(r.P3_pooled_seeds)} |")
     lines += ["", "+/- is the standard deviation, not a confidence interval. 'better'/'worse' only when Holm p < 0.05."]
 

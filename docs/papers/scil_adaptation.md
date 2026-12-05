@@ -3,7 +3,7 @@
 - **Paper Title:** SCIL: Streaming Class-Incremental Learning under Drift, Imbalance and Unlabeled Data
 - **Authors:** C. Li, K. Malialis, and M. Polycarpou
 - **Venue:** arXiv preprint arXiv:2602.09681, 2026
-- **Benchmark Fidelity Label:** `ADAPTED`
+- **Benchmark Fidelity Label:** `INSPIRED-BY` (PDF audit 2026-12-06, see pdf_audit_2026-12-06.md: the "Original Paper Formulation" below was written without the PDF and is wrong)
 
 ---
 

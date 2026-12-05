@@ -11,12 +11,30 @@ from typing import Any, Dict, Optional
 from src.continual.utils.paths import get_results_dir
 
 
+# PDF audit 2026-12-06 (docs/papers/pdf_audit_2026-12-06.md): these share only replay with their papers.
+INSPIRED_BY_METHODS = {"dggn_fscfd", "risca_replay", "scil", "uciln"}  # uciln: from its abstract (PDF unreachable)
+
+
 def get_method_fidelity(method_name: str) -> str:
     """Returns pre-registered fidelity label for a continual learning method."""
-    paper_methods = {"asbr_cl", "dggn_fscfd", "risca_replay", "scil", "uciln", "cir_buffer"}
+    # dyn_expand / memo / foster / expert_gate: simplified (no pruning, no balanced classifier fine-tuning), see methods/architecture
+    if method_name.lower() in INSPIRED_BY_METHODS:
+        return "INSPIRED-BY"
+    paper_methods = {"asbr_cl", "cir_buffer", "dyn_expand", "memo", "foster", "expert_gate"}
     if method_name.lower() in paper_methods:
         return "ADAPTED"
     return "FAITHFUL"
+
+
+# Count-based imbalance strategies (loss weights / LDAM margins / balanced softmax). For methods that train on
+# stage data + replay memory, class counts include the memory labels (Step 5B fix, 2026-12-05): with stage
+# labels only, S1's single-class stages give all-ones weights, i.e. plain CE.
+COUNT_BASED_IMBALANCE = {"class_weighted", "balanced_ce", "balanced_both", "effective_number", "ldam", "balanced_softmax"}
+MEMORY_COUNTED_METHODS = {"er", "balanced_er"}
+
+
+def counts_include_memory(method_name: str, imbalance_strategy: str) -> bool:
+    return method_name.lower() in MEMORY_COUNTED_METHODS and imbalance_strategy in COUNT_BASED_IMBALANCE
 
 
 def build_experiment_config(
@@ -57,6 +75,9 @@ def build_experiment_config(
     # P7 only, so run IDs of all other protocols stay unchanged.
     if adaptation:
         cfg["adaptation"] = adaptation
+    # Only these runs get the key, so all other run IDs stay unchanged.
+    if counts_include_memory(method_name, imbalance_strategy):
+        cfg["imbalance_counts"] = "stage+memory"
     return cfg
 
 

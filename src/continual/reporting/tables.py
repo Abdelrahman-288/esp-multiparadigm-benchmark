@@ -44,7 +44,7 @@ def generate_main_benchmark_table(df: pd.DataFrame, out_dir: Path):
     order = [
         "joint", "cumulative", "finetune", "fine_tuning",
         "er", "balanced_er", "der_plus", "gdumb", "agem", "icarl", "ewc", "online_ewc", "si", "mas", "lwf", "lucir",
-        "asbr_cl", "dggn_fscfd", "risca_replay", "scil", "uciln", "cir_buffer"
+        "asbr_cl", "dggn_fscfd", "risca_replay", "scil", "uciln", "cir_buffer", "dyn_expand", "memo", "foster", "expert_gate"
     ]
     subset["sort_idx"] = subset["method"].apply(lambda m: order.index(m) if m in order else 99)
     subset = subset.sort_values("sort_idx")

@@ -120,3 +120,12 @@ class ClassBalancedBuffer:
 
     def get_class_counts(self) -> Dict[int, int]:
         return {c: len(samples) for c, samples in self.per_class_samples.items()}
+
+
+def memory_labels(buffer) -> np.ndarray:
+    """Labels currently held in a replay buffer (ReservoirBuffer or ClassBalancedBuffer)."""
+    if hasattr(buffer, "buffer_y"):
+        return np.array([int(y) for y in buffer.buffer_y], dtype=np.int64)
+    if hasattr(buffer, "per_class_samples"):
+        return np.array([c for c, xs in buffer.per_class_samples.items() for _ in xs], dtype=np.int64)
+    raise TypeError(f"memory_labels: unsupported buffer type {type(buffer).__name__}")

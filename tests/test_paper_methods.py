@@ -4,6 +4,7 @@ import torch
 from torch.utils.data import DataLoader, TensorDataset
 
 from src.continual.models.mlp import TabularMLP
+from src.continual.persistence.run_registry import get_method_fidelity
 from src.continual.scenarios.class_incremental import StageData
 from src.continual.methods import build_strategy
 
@@ -50,7 +51,7 @@ def test_paper_methods_execution(paper_method, synthetic_cl_batch):
         seed=42
     )
 
-    assert strategy.fidelity_label == "ADAPTED"
+    assert strategy.fidelity_label == get_method_fidelity(paper_method)
 
     # Train 1 epoch
     history = strategy.train_stage(stage, loader, epochs=1)

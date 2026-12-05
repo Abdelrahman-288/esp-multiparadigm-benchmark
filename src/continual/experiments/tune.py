@@ -146,6 +146,27 @@ SEARCH_SPACES: Dict[str, Dict[str, Any]] = {
         "lr":      ("log_uniform", 1e-4, 1e-2),
         "epochs":  ("int_uniform", 10, 30),
     },
+    # Architecture-based
+    "dyn_expand": {
+        "aux_weight": ("uniform", 0.1, 2.0),
+        "lr":         ("log_uniform", 1e-4, 1e-2),
+        "epochs":     ("int_uniform", 10, 30),
+    },
+    "memo": {
+        "aux_weight": ("uniform", 0.1, 2.0),
+        "lr":         ("log_uniform", 1e-4, 1e-2),
+        "epochs":     ("int_uniform", 10, 30),
+    },
+    "foster": {
+        "aux_weight": ("uniform", 0.1, 2.0),
+        "kd_weight":  ("uniform", 0.1, 2.0),
+        "lr":         ("log_uniform", 1e-4, 1e-2),
+        "epochs":     ("int_uniform", 10, 30),
+    },
+    "expert_gate": {
+        "lr":     ("log_uniform", 1e-4, 1e-2),
+        "epochs": ("int_uniform", 10, 30),
+    },
     # Bounds: minimal tuning (lr + epochs only, no method-specific HPs)
     "finetune": {
         "lr":      ("log_uniform", 1e-4, 1e-2),
@@ -482,11 +503,15 @@ def main():
         print("ERROR: Specify --method <name>, --methods m1 m2 ..., or --all")
         sys.exit(1)
 
-    tuning_dir = get_results_dir() / "tuning"
+    # Smoke output goes to a separate folder so it can never be picked up by a tuned grid.
+    tuning_dir = get_results_dir() / "tuning" / ("_smoke" if args.smoke else "")
     print(f"Tuning {len(methods_to_tune)} method(s): {methods_to_tune}")
     print(f"Output dir: {tuning_dir}")
 
     for m in methods_to_tune:
+        if not args.smoke and (tuning_dir / f"{m}.json").exists():  # resumable: one JSON per finished method
+            print(f"SKIP {m}: {tuning_dir / f'{m}.json'} already exists")
+            continue
         result = tune_method(
             method_name=m,
             n_trials=args.n_trials,

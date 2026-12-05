@@ -1,0 +1,15 @@
+# Step 5C: replay-memory size sweep (second pass, tuned). Replaces the first-pass buffer_sweep.yaml
+# (default HPs, P2 fold 0, 1 seed). M=50 runs already exist from step3_tuned and are skipped.
+# Tuned HPs were chosen at M=50 and reused for every M (not re-tuned per M; flagged in the summary).
+# 5 methods x 5 M x 11 P3 folds x 5 seeds = 1,375 runs (1,100 new).
+methods: [er, balanced_er, icarl, gdumb, dggn_fscfd]
+protocols: [P3]
+protocol_folds:
+  P3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+scenario: "S1"
+modality: "tabular"
+imbalance_strategies: ["none"]
+buffer_sizes: [20, 50, 100, 200, 500]
+epochs: 15   # ignored for tuned runs: each method uses its tuned epochs
+tuned: true
+seeds: [42, 66, 2024, 3407, 6546]

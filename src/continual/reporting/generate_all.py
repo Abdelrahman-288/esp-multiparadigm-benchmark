@@ -39,6 +39,7 @@ CANONICAL_METHOD_ORDER = [
     "er", "balanced_er", "der_plus", "gdumb", "agem", "icarl",
     "ewc", "online_ewc", "si", "mas", "lwf", "lucir",
     "asbr_cl", "dggn_fscfd", "risca_replay", "scil", "uciln", "cir_buffer",
+    "dyn_expand", "memo", "foster", "expert_gate",
 ]
 
 

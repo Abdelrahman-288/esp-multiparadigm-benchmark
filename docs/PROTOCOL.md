@@ -51,6 +51,8 @@ Every algorithm run and reported must carry one of three strict fidelity labels:
 2. `ADAPTED`: Identical algorithmic principles, but the neural network backbone, input representation, or optimization parameters are standardized to match the ESPset benchmark framework.
 3. `INSPIRED-BY`: Concept derived from the paper's core hypothesis, with necessary modifications to accommodate tabular/spectral vibration data or extreme class imbalance.
 
+*Architecture-based methods (added 2026-12-03):* `dyn_expand` (Dynamically Expandable Representation, Yan et al. 2021) and `memo` (Zhou et al. 2023), both `ADAPTED`: one new feature branch per stage, old branches frozen, M = 50 reservoir memory, auxiliary new-vs-old head; mask pruning and balanced classifier fine-tuning are left out. Added 2026-12-05: `foster` (Wang et al. 2022, `ADAPTED`): the same expansion plus distillation of the old model, then compression back to one branch by distillation into a fresh network (logit adjustment and class-balanced distillation weights left out); `expert_gate` (Aljundi et al. 2017, `ADAPTED`): one expert per stage, initialised from the most related earlier expert, and one sigmoid autoencoder gate per stage on the scaled inputs; a sample goes to the gate with the lowest reconstruction error; no replay memory. Expert Gate is not run on P7 because the head-only calibration needs a single head. Task-ID methods (PNN, PackNet, HAT) are not included because class-incremental testing gives no task ID.
+
 ---
 
 ## 4. Scenarios
@@ -69,6 +71,7 @@ Every algorithm run and reported must carry one of three strict fidelity labels:
   - Grouping the 11 physical pumps into sequential domain tasks to test cross-pump distribution shift without new classes.
 - **S5 (Streaming)**:
   - Sequential arrival of individual batches with drift and unknown boundaries.
+  - *Implementation (added 2026-12-03, before any S5 result was seen):* online class-incremental stream in S1 class order with blurry boundaries: 10 % of each later stage's training samples arrive early, mixed into the previous segment (new classes appear gradually). Each sample is seen once (one pass, batch size 10, stream order kept). The stream is cut into 3 consecutive segments and scored after each, so forgetting/BWT stay defined. Joint stays an offline upper bound. GDumb keeps its tuned epochs: it reads the stream once into memory and its epochs are passes over that memory (changed 2026-12-05 after the smoke run gave GDumb a single memory pass and Macro-F1 0.00). Methods still receive a call per segment, so "unknown boundaries" is approximated by the blurry class mix, not hidden entirely.
 
 ---
 
@@ -80,6 +83,7 @@ Every algorithm run and reported must carry one of three strict fidelity labels:
 - **P4 (Leave-K-Pumps-Out)**: Repeated random pump-group holds.
 - **P5 (Low-Data Fractions)**: Data scarcity stress testing ({10%, 25%, 50%}).
 - **P6 (Temporal Protocol)**: Conditioned on Phase 0 verification of genuine chronological ordering.
+  - *Status: OUT OF SCOPE.* Phase 0 (`docs/audit_report.md` §5) found no timestamp column and a mean lag-1 autocorrelation of the vibration indicators of -0.005 within pumps, so row order is not time order. A time-ordered split would be a random split under another name; P6 is not run.
 - **P7 (Per-Pump Few-Shot Calibration)**: Evaluating fast adaptation using few unlabeled/labeled exemplars from target pump.
   - *Implementation (fixed 2026-11-30, before any P7 result was seen):* folds are the 11 P3 LOPO folds. From the held-out pump, 5 labelled shots per class are drawn (half the samples, at least 1, for rarer classes); the rest of that pump is the test set. After continual training on the training pumps, the model is scored on the test set (`pre_adapt_*`), calibrated on the shots, and scored again on the same samples (`macro_f1`, `adapt_gain_macro_f1`). Calibration is identical for all methods and not tuned: frozen backbone (BatchNorm statistics and dropout fixed), head-only cross-entropy, Adam lr 1e-3, 100 full-batch steps, on the shots plus an anchor of 5 samples of every class from the training pumps (added 2026-11-30 after the smoke run: the shots always cover exactly the classes present on the target pump, so training on them alone would tell the head which classes are absent). iCaRL, which predicts with class means rather than its head, instead recomputes each class mean from its exemplars plus the shots. Shots are never used for validation.
 
@@ -108,3 +112,9 @@ Every algorithm run and reported must carry one of three strict fidelity labels:
 ### 6.4 Fair Hyperparameter Tuning Budget
 - Every method receives an equal budget of **20 random-search trials** tuned strictly on training-pump validation splits (`val_indices`).
 - Objective: validation Macro-F1 over classes defined in validation, with a guard rejecting configurations that predict a single class. Tuned configurations are frozen to `results/tuning/<method>.json` prior to any test evaluation.
+
+### 6.5 Imbalance Strategies in Class-Incremental Stages (Step 5B)
+- Count-based strategies (`balanced_ce`, `effective_number`, `ldam`, `balanced_both`, `balanced_softmax`) derive class weights / margins from class counts, recomputed at every stage with no look-ahead.
+- S1 stages 1 and 2 hold a single class, so counts from stage labels alone give all-ones weights (plain CE). Since 2026-12-05, for methods that train on stage data **plus** replay memory (`er`, `balanced_er`), the counts include the labels in the memory as it stands at the start of the stage. These runs carry `imbalance_counts: stage+memory` in their config; earlier ER runs of these strategies are superseded.
+- GDumb trains only on its class-balanced memory after the last stage, so loss re-weighting is **not applicable** to it (weights are all 1; `balanced_ce` / `effective_number` equal `none` by design). Cumulative stages contain every class seen so far, so its counts were already correct.
+- `class_weighted` is the same code as `balanced_ce` and is not run separately. The balanced batch sampler acts on stage data only, so for replay methods it changes stage 0 only.

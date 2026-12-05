@@ -32,6 +32,7 @@ from src.continual.splits.low_data import generate_p5_splits
 from src.continual.splits.pump_adaptation import generate_p7_splits
 from src.continual.scenarios.class_incremental import get_canonical_s1_scenario, get_s2_permutations
 from src.continual.scenarios.domain_incremental import get_s3_scenario
+from src.continual.scenarios.streaming import get_s5_scenario, S5_BATCH_SIZE
 from src.continual.models import build_model
 from src.continual.methods import build_strategy
 from src.continual.metrics.cl_metrics import CLMetricsCalculator
@@ -44,7 +45,8 @@ from src.continual.imbalance.losses import (
 )
 from src.continual.imbalance.data_level import apply_tabular_resampling
 from src.continual.imbalance.samplers import BalancedBatchSampler
-from src.continual.persistence.run_registry import compute_run_id, register_run, build_experiment_config
+from src.continual.methods.replay.buffers import memory_labels
+from src.continual.persistence.run_registry import compute_run_id, register_run, build_experiment_config, counts_include_memory
 from src.continual.persistence.writers import save_run_results
 
 
@@ -151,6 +153,8 @@ def run_experiment(
         scenario = get_canonical_s1_scenario(fold, labels)
     elif scenario_type == "S3":
         scenario = get_s3_scenario(fold, labels, esp_ids, n_groups=3)
+    elif scenario_type == "S5":
+        scenario = get_s5_scenario(fold, labels, seed=seed)
     else:
         s2_dict = get_s2_permutations(fold, labels)
         if scenario_type in s2_dict:
@@ -159,6 +163,18 @@ def run_experiment(
             raise ValueError(f"Unknown scenario_type: {scenario_type}")
 
     num_stages = len(scenario)
+
+    # S5 is online: every sample is seen once, in stream order, in small batches. The joint upper bound
+    # stays offline (its tuned epochs). The config keeps the tuned `epochs` value so run IDs stay
+    # resumable; for S5 runs it is not used.
+    online = scenario_type == "S5" and method_name.lower() != "joint"
+    cfg_epochs = epochs
+    if online:
+        batch_size = S5_BATCH_SIZE
+        # GDumb reads the stream once into its memory and then trains only on that memory, so its
+        # epochs are passes over the memory, not the stream (Prabhu et al. 2020 is an online method).
+        if method_name.lower() != "gdumb":
+            epochs = 1
 
     # 4. Build Model & Strategy
     head_type = "cosine" if method_name == "lucir" else "linear"
@@ -191,30 +207,35 @@ def run_experiment(
         scaled = scaler.transform(flat)
         return scaled.reshape(orig_shape)
 
+    count_memory = counts_include_memory(method_name, imbalance_strategy)
+
     def _build_loader_and_criterion(x_arr, y_arr):
         if imbalance_strategy in ["smote", "random_over", "adasyn"] and modality == "tabular":
             x_arr, y_arr = apply_tabular_resampling(x_arr, y_arr, strategy=imbalance_strategy, seed=seed)
+        # Class counts for weights/margins: stage labels, plus the replay memory's labels for methods that train
+        # on both (memory as it stands at the start of the stage: no look-ahead).
+        y_cnt = np.concatenate([y_arr, memory_labels(strategy.buffer)]) if count_memory else y_arr
 
         if imbalance_strategy in ["class_weighted", "balanced_ce", "balanced_both"]:
-            weights = compute_class_weights(y_arr, num_classes=5, weight_type="inverse")
+            weights = compute_class_weights(y_cnt, num_classes=5, weight_type="inverse")
             strategy.criterion = nn.CrossEntropyLoss(weight=weights.to(device))
         elif imbalance_strategy == "effective_number":
-            weights = compute_class_weights(y_arr, num_classes=5, weight_type="effective_number")
+            weights = compute_class_weights(y_cnt, num_classes=5, weight_type="effective_number")
             strategy.criterion = nn.CrossEntropyLoss(weight=weights.to(device))
         elif imbalance_strategy == "focal":
             strategy.criterion = FocalLoss(gamma=2.0)
         elif imbalance_strategy == "ldam":
-            cls_counts = np.bincount(y_arr, minlength=5).tolist()
+            cls_counts = np.bincount(y_cnt, minlength=5).tolist()
             strategy.criterion = LDAMLoss(cls_num_list=cls_counts, max_m=0.5, s=30.0)
         elif imbalance_strategy == "balanced_softmax":
-            cls_counts = np.bincount(y_arr, minlength=5).tolist()
+            cls_counts = np.bincount(y_cnt, minlength=5).tolist()
             strategy.criterion = BalancedSoftmaxLoss(cls_num_list=cls_counts)
 
         ds = ESPsetDataset(x_arr, y_arr)
         if imbalance_strategy in ["balanced_sampler", "balanced_both"] and len(np.unique(y_arr)) > 1:
             batch_sampler = BalancedBatchSampler(y_arr, batch_size=batch_size, seed=seed)
             return torch.utils.data.DataLoader(ds, batch_sampler=batch_sampler)
-        return get_espset_dataloader(ds, batch_size=batch_size, shuffle=True)
+        return get_espset_dataloader(ds, batch_size=batch_size, shuffle=not online)
 
     # 5. Execute Training (Offline Joint vs Sequential Continual)
     if method_name.lower() == "joint":
@@ -339,7 +360,7 @@ def run_experiment(
 
     # Measure latency
     sample_batch = torch.as_tensor(all_test_x[:16], dtype=torch.float32)
-    latency_ms = cost_tracker.measure_inference_latency(model, sample_batch)
+    latency_ms = cost_tracker.measure_inference_latency(strategy.model, sample_batch)  # strategy may wrap/grow the model
 
     cl_summary = cl_metrics.get_summary()
     cl_bal_summary = cl_metrics_bal_acc.get_summary()
@@ -364,7 +385,7 @@ def run_experiment(
         modality=modality,
         imbalance_strategy=imbalance_strategy,
         buffer_size=buffer_size,
-        epochs=epochs,
+        epochs=cfg_epochs,
         seed=seed,
         tuned=tuned,
         method_kwargs=method_kwargs,
