@@ -1,7 +1,7 @@
 """SCIL: Streaming Class-Incremental Learning under Drift, Imbalance and Unlabeled Data [Li et al., arXiv 2602.09681].
 
 Paper URL: https://arxiv.org/pdf/2602.09681
-Fidelity Label: ADAPTED
+Fidelity Label: INSPIRED-BY (PDF audit 2026-12-06: only replay is shared with the paper)
 Adaptation: Adapts streaming concept drift detection via predictive entropy monitoring
 and adaptive novelty buffer allocation for industrial ESP vibration streams.
 """
@@ -29,7 +29,7 @@ class SCILStrategy(BaseCLStrategy):
         device: str = "cuda" if torch.cuda.is_available() else "cpu",
         seed: int = 42
     ):
-        super().__init__(model, optimizer, criterion, device=device, fidelity_label="ADAPTED")
+        super().__init__(model, optimizer, criterion, device=device, fidelity_label="INSPIRED-BY")
         self.buffer_size = buffer_size
         self.entropy_thresh = entropy_thresh
         self.buffer = ClassBalancedBuffer(max_size=buffer_size, seed=seed)

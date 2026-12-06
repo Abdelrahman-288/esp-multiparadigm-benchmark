@@ -3,7 +3,7 @@
 - **Paper Title:** UCILN: Unsupervised Class Incremental Learning Network for Cross-Domain Fault Diagnosis
 - **Authors:** Zhan et al.
 - **Venue:** IEEE Transactions on Instrumentation and Measurement, 2024 ([Brunel Repository](https://bura.brunel.ac.uk/bitstream/2438/30320/3/FullText.pdf))
-- **Benchmark Fidelity Label:** `ADAPTED`
+- **Benchmark Fidelity Label:** `INSPIRED-BY` (2026-12-06, from the published abstract; PDF unreachable. The formulation below was written without the paper, see pdf_audit_2026-12-06.md)
 
 ---
 

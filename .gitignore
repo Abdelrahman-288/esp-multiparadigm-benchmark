@@ -60,3 +60,6 @@ checkpoints/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Library cross-check environment
+.venv-*/

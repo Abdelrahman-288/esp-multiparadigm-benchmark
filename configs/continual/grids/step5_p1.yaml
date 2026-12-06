@@ -1,0 +1,13 @@
+# Step 5 (P1): random 5-fold split with tuned HPs. P1 mixes rows of the same pump into train and test,
+# so it is a LEAKAGE-PRONE REFERENCE ONLY: it shows how much a leaky split inflates scores vs P2/P3.
+methods: [joint, finetune, icarl, gdumb, lucir, er, balanced_er, dggn_fscfd, der_plus, asbr_cl, scil, dyn_expand, memo, foster, expert_gate]
+protocols: [P1]
+protocol_folds:
+  P1: [0, 1, 2, 3, 4]
+scenario: "S1"
+modality: "tabular"
+imbalance_strategies: ["none"]
+buffer_sizes: [50]
+epochs: 15
+tuned: true
+seeds: [42, 66, 2024, 3407, 6546]

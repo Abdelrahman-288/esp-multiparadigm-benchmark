@@ -1,0 +1,18 @@
+# Step 5 (S5): online class-incremental stream with blurry boundaries (src/continual/scenarios/streaming.py).
+# S1 class order, 10% of each later stage arrives early inside the previous segment, one pass,
+# batch size 10, stream order kept (no reshuffling). Joint stays an offline upper bound (tuned epochs).
+# GDumb keeps its tuned epochs: they are passes over its memory; the stream itself is still read once.
+# The `epochs` stored in each run's config is the tuned value and is NOT used for S5 (one pass);
+# it is kept so run IDs stay stable for resuming.
+# Same 11 methods as the other Step 5 grids + the 4 architecture methods.
+methods: [joint, finetune, icarl, gdumb, lucir, er, balanced_er, dggn_fscfd, der_plus, asbr_cl, scil, dyn_expand, memo, foster, expert_gate]
+protocols: [P3]
+protocol_folds:
+  P3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+scenario: "S5"
+modality: "tabular"
+imbalance_strategies: ["none"]
+buffer_sizes: [50]
+epochs: 15
+tuned: true
+seeds: [42, 66, 2024, 3407, 6546]

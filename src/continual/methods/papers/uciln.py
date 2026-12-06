@@ -1,7 +1,7 @@
 """UCILN: Unsupervised Class Incremental Learning Network for Cross-Domain Fault Diagnosis [Zhan et al., IEEE TIM 2024].
 
 Paper URL: https://bura.brunel.ac.uk/bitstream/2438/30320/3/FullText.pdf
-Fidelity Label: ADAPTED
+Fidelity Label: INSPIRED-BY (2026-12-06, from the abstract: no discrepancy-based domain alignment, no semi-frozen incremental part)
 Adaptation: Implements contrastive feature projection with pseudo-label cluster assignment
 and memory replay on tabular indicators / frequency spectra.
 """
@@ -30,7 +30,7 @@ class UCILNStrategy(BaseCLStrategy):
         device: str = "cuda" if torch.cuda.is_available() else "cpu",
         seed: int = 42
     ):
-        super().__init__(model, optimizer, criterion, device=device, fidelity_label="ADAPTED")
+        super().__init__(model, optimizer, criterion, device=device, fidelity_label="INSPIRED-BY")
         self.buffer_size = buffer_size
         self.lamb_contrast = lamb_contrast
         self.temp = temp

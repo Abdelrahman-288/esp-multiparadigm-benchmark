@@ -3,7 +3,7 @@
 - **Paper Title:** Few-Shot Class-Incremental Fault Diagnosis with Dual-Granularity Representations
 - **Authors:** M. Yang et al.
 - **Venue:** arXiv preprint arXiv:2508.16634, 2025 (Official Code: [MentaY/DGGN](https://github.com/MentaY/DGGN))
-- **Benchmark Fidelity Label:** `ADAPTED`
+- **Benchmark Fidelity Label:** `INSPIRED-BY` (PDF audit 2026-12-06, see pdf_audit_2026-12-06.md: the "Original Paper Formulation" below was written without the PDF and is wrong)
 
 ---
 

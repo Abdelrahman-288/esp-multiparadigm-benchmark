@@ -1,11 +1,10 @@
-"""ASBR-CL: Stage-Aware Balanced Replay for Memory-Limited Continual Fault Diagnosis [Li & Zhu, Sensors 2026].
+"""ASBR-CL: Stage-Aware Balanced Replay for Memory-Limited Continual Fault Diagnosis [Li & Zhu, preprints.org 202606.1071, 2026].
 
-Paper URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC13416916/
-Fidelity Label: ADAPTED
-Adaptation: The original paper uses a temporal-distance exemplar selection rule on XJTU-SY.
-Since Phase 0 audit confirmed ESPset lacks genuine chronological time series (lag-1 autocorrelation = -0.0052),
-we adapt the exemplar selection to feature-space diversity herding while faithfully preserving
-the stage-aware adaptive loss weighting lambda_k = k / (k + 1).
+Paper URL: https://www.preprints.org/manuscript/202606.1071 (preprint, not peer-reviewed)
+Fidelity Label: ADAPTED (PDF audit 2026-12-06, docs/papers/pdf_audit_2026-12-06.md)
+Matches the paper's A2 path (class-incremental, no validation checkpoint): per-class memory quota and a 0.5 old/new
+balance at stage 1. Differs: old/new balance uses a loss weight lambda_k = k / (k + 1) (not in the paper, which uses a
+fixed 0.5 sampling ratio and no extra loss term), and exemplars are random per class, not random-boundary-diversity.
 """
 from typing import Dict, Any, Optional, List, Tuple
 import numpy as np

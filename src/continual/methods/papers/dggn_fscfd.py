@@ -2,7 +2,7 @@
 
 Paper URL: https://arxiv.org/pdf/2508.16634v2
 Official Code: https://github.com/MentaY/DGGN
-Fidelity Label: ADAPTED
+Fidelity Label: INSPIRED-BY (PDF audit 2026-12-06: only replay is shared with the paper)
 Adaptation: Adapts graph dual-granularity prototypes (coarse operational regime vs fine-grained fault signature)
 to standardized benchmark backbones and tabular vibration indicators / 1D spectra.
 """
@@ -31,7 +31,7 @@ class DGGNStrategy(BaseCLStrategy):
         device: str = "cuda" if torch.cuda.is_available() else "cpu",
         seed: int = 42
     ):
-        super().__init__(model, optimizer, criterion, device=device, fidelity_label="ADAPTED")
+        super().__init__(model, optimizer, criterion, device=device, fidelity_label="INSPIRED-BY")
         self.buffer_size = buffer_size
         self.alpha_coarse = alpha_coarse
         self.beta_fine = beta_fine

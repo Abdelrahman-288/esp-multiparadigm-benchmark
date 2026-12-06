@@ -1,7 +1,7 @@
 """Continual Learning for Rotating Machinery Fault Diagnosis with Cross-Domain Variations [Risca et al., arXiv 2504.10151].
 
 Paper URL: https://arxiv.org/abs/2504.10151
-Fidelity Label: ADAPTED
+Fidelity Label: INSPIRED-BY (PDF audit 2026-12-06: only replay is shared with the paper)
 Adaptation: Implements experience replay with cross-domain MMD (Maximum Mean Discrepancy)
 feature alignment between incoming streams and stored replay memory.
 """
@@ -46,7 +46,7 @@ class RiscaReplayStrategy(BaseCLStrategy):
         device: str = "cuda" if torch.cuda.is_available() else "cpu",
         seed: int = 42
     ):
-        super().__init__(model, optimizer, criterion, device=device, fidelity_label="ADAPTED")
+        super().__init__(model, optimizer, criterion, device=device, fidelity_label="INSPIRED-BY")
         self.buffer_size = buffer_size
         self.beta_mmd = beta_mmd
         self.buffer = ClassBalancedBuffer(max_size=buffer_size, seed=seed)

@@ -1,0 +1,19 @@
+# Step 5 (P7): per-pump few-shot adaptation on S1.
+# Each fold = one P3 held-out pump. After continual training on the 10 training pumps, the model is
+# scored on the target pump, then calibrated on 5 labelled shots per class from that pump (fewer when
+# a class is rare: half its samples), then scored again on the same remaining target-pump samples.
+# Calibration recipe is fixed in advance and identical for all methods (run_experiment defaults):
+# frozen backbone, head-only cross-entropy, Adam lr 1e-3, 100 full-batch steps, on the shots plus
+# an anchor of 5 training-pump samples per class (so the head is not told which classes the target
+# pump lacks); iCaRL instead recomputes its class means from exemplars + shots. Metrics: macro_f1 (after), pre_adapt_* (before).
+methods: [joint, finetune, icarl, gdumb, lucir, er, balanced_er, dggn_fscfd, der_plus, asbr_cl, scil]
+protocols: [P7_5shot]
+protocol_folds:
+  P7_5shot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+scenario: "S1"
+modality: "tabular"
+imbalance_strategies: ["none"]
+buffer_sizes: [50]
+epochs: 15   # ignored for tuned runs: each method uses its tuned epochs
+tuned: true
+seeds: [42, 66, 2024, 3407, 6546]

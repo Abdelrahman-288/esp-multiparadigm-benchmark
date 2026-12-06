@@ -26,6 +26,8 @@ from src.continual.methods.papers.risca_replay import RiscaReplayStrategy
 from src.continual.methods.papers.scil import SCILStrategy
 from src.continual.methods.papers.uciln import UCILNStrategy
 from src.continual.methods.papers.cir_buffer import CIRStrategy
+from src.continual.methods.architecture.expansion import ExpansionStrategy, FosterStrategy, first_block_end
+from src.continual.methods.architecture.expert_gate import ExpertGateStrategy
 
 
 def build_strategy(
@@ -127,5 +129,19 @@ def build_strategy(
         return CIRStrategy(
             model, optimizer, buffer_size=buffer_size, criterion=criterion, device=device, seed=seed
         )
+    elif name_clean in ["dyn_expand", "memo"]:
+        shared = first_block_end(model.backbone) if name_clean == "memo" else 0
+        return ExpansionStrategy(
+            model, optimizer_cls, optimizer_kwargs, buffer_size=buffer_size, shared_prefix=shared,
+            aux_weight=kwargs.get("aux_weight", 1.0), criterion=criterion, device=device, seed=seed
+        )
+    elif name_clean == "foster":
+        return FosterStrategy(
+            model, optimizer_cls, optimizer_kwargs, buffer_size=buffer_size, shared_prefix=0,
+            aux_weight=kwargs.get("aux_weight", 1.0), kd_weight=kwargs.get("kd_weight", 1.0),
+            criterion=criterion, device=device, seed=seed
+        )
+    elif name_clean == "expert_gate":
+        return ExpertGateStrategy(model, optimizer_cls, optimizer_kwargs, criterion=criterion, device=device)
     else:
         raise ValueError(f"Unknown strategy name: {name}")

@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from src.continual.persistence.run_registry import get_method_fidelity
 from src.continual.utils.paths import get_results_dir
 
 
@@ -32,6 +33,11 @@ def load_single_run(run_dir: Path) -> Optional[Dict[str, Any]]:
             with open(config_file, "r", encoding="utf-8") as f:
                 config = json.load(f)
 
+        # Legacy runs from before imbalance_strategy was recorded are duplicates of modern runs
+        # (18 default-HP P2 fold-0 seed-42 runs + old smoke runs); excluding them avoids double counting.
+        if config.get("imbalance_strategy") is None:
+            return None
+
         with open(metrics_file, "r", encoding="utf-8") as f:
             metrics = json.load(f)
 
@@ -47,25 +53,54 @@ def load_single_run(run_dir: Path) -> Optional[Dict[str, Any]]:
         scenario_cfg = config.get("scenario", {})
         rep_cfg = config.get("representation", {})
 
+        raw_acc = metrics.get("raw_accuracy", metrics.get("accuracy", np.nan))
+        if pd.isna(raw_acc) and "confusion_matrix" in metrics:
+            cm = np.asarray(metrics["confusion_matrix"], dtype=np.float64)
+            if cm.sum() > 0:
+                raw_acc = float(np.trace(cm) / cm.sum())
+
+        # Registry is the source of truth: saved configs keep the label from run time (pre PDF audit).
+        fidelity_label = (get_method_fidelity(method_cfg["name"]) if method_cfg.get("name")
+                          else method_cfg.get("fidelity", "FAITHFUL"))
+        held_out = metrics.get("held_out_pumps", [])
+        n_test_cls = metrics.get("n_test_per_class", {})
+        if not n_test_cls and "support" in metrics:
+            cls_names = ["Normal", "Unbalance", "Faulty sensor", "Rubbing", "Misalignment"]
+            sup = metrics["support"]
+            n_test_cls = {cls_names[i]: int(sup[i]) for i in range(min(len(cls_names), len(sup)))}
+
         row = {
             "run_id": run_dir.name,
             "method": method_cfg.get("name", "unknown"),
-            "fidelity": method_cfg.get("fidelity", "FAITHFUL"),
+            "fidelity": fidelity_label,
+            "fidelity_label": fidelity_label,
             "protocol": split_cfg.get("protocol", "P2"),
             "fold_id": split_cfg.get("fold_id", 0),
+            "fold": split_cfg.get("fold_id", 0),
+            "held_out_pumps": json.dumps(held_out),
             "scenario": scenario_cfg.get("type", "S1"),
             "modality": rep_cfg.get("modality", "tabular"),
             "imbalance_strategy": config.get("imbalance_strategy", "none"),
+            "imbalance_counts": config.get("imbalance_counts", "stage"),
             "buffer_size": config.get("buffer_size", 0),
             "epochs": config.get("epochs", 20),
             "seed": config.get("seed", 42),
+            "tuned": bool(config.get("tuned", False)),
+            "n_test_per_class": json.dumps(n_test_cls),
             "macro_f1": metrics.get("macro_f1", np.nan),
+            "val_macro_f1": metrics.get("val_macro_f1", np.nan),
             "bwt": metrics.get("bwt", np.nan),
             "forgetting": metrics.get("forgetting", np.nan),
             "misalignment_recall": metrics.get("misalignment_recall", np.nan),
             "rubbing_recall": metrics.get("rubbing_recall", np.nan),
-            "accuracy": metrics.get("accuracy", np.nan),
+            "accuracy": raw_acc,
+            "raw_accuracy": raw_acc,
             "balanced_accuracy": metrics.get("balanced_accuracy", np.nan),
+            # P7 only (NaN elsewhere): same test samples scored before few-shot adaptation
+            "pre_adapt_macro_f1": metrics.get("pre_adapt_macro_f1", np.nan),
+            "pre_adapt_misalignment_recall": metrics.get("pre_adapt_misalignment_recall", np.nan),
+            "pre_adapt_rubbing_recall": metrics.get("pre_adapt_rubbing_recall", np.nan),
+            "adapt_gain_macro_f1": metrics.get("adapt_gain_macro_f1", np.nan),
             "train_time_sec": timing_memory.get("total_train_time_sec", np.nan),
             "peak_memory_mb": timing_memory.get("peak_memory_mb", np.nan),
             "inference_latency_ms": timing_memory.get("inference_latency_ms", np.nan),

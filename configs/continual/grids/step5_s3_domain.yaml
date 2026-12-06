@@ -1,0 +1,15 @@
+# Step 5: S3 domain-incremental. Each fold's TRAINING pumps (sorted esp_id) are split into
+# 3 contiguous groups, one stage each; all 5 classes are active in every stage.
+# Test pumps never enter any stage (see scenarios/domain_incremental.get_s3_scenario).
+methods: [joint, finetune, icarl, gdumb, lucir, er, balanced_er, dggn_fscfd, der_plus, asbr_cl, scil]
+protocols: [P2, P3]
+protocol_folds:
+  P2: [0, 1, 2, 3]
+  P3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+scenario: "S3"
+modality: "tabular"
+imbalance_strategies: ["none"]
+buffer_sizes: [50]
+epochs: 15   # ignored for tuned runs: each method uses its tuned epochs
+tuned: true  # Step-3 tuned HPs (primary setting, decided 2026-11-28)
+seeds: [42, 66, 2024, 3407, 6546]

@@ -44,7 +44,7 @@ def generate_main_benchmark_table(df: pd.DataFrame, out_dir: Path):
     order = [
         "joint", "cumulative", "finetune", "fine_tuning",
         "er", "balanced_er", "der_plus", "gdumb", "agem", "icarl", "ewc", "online_ewc", "si", "mas", "lwf", "lucir",
-        "asbr_cl", "dggn_fscfd", "risca_replay", "scil", "uciln", "cir_buffer"
+        "asbr_cl", "dggn_fscfd", "risca_replay", "scil", "uciln", "cir_buffer", "dyn_expand", "memo", "foster", "expert_gate"
     ]
     subset["sort_idx"] = subset["method"].apply(lambda m: order.index(m) if m in order else 99)
     subset = subset.sort_values("sort_idx")
@@ -154,8 +154,14 @@ def generate_buffer_table(df: pd.DataFrame, out_dir: Path):
 
 
 def generate_modality_table(df: pd.DataFrame, out_dir: Path):
-    """Table 4: Representation Modality Ablation."""
-    subset = df[df["protocol"] == "P2"].copy()
+    """Table 4: Representation Modality Ablation (controlled: S1, M=50, none, full epochs)."""
+    subset = df[
+        (df["protocol"] == "P2") &
+        (df["scenario"] == "S1") &
+        (df["imbalance_strategy"] == "none") &
+        (df["buffer_size"] == 50) &
+        (df["epochs"] >= 15)
+    ].copy()
     if subset.empty or len(subset["modality"].unique()) < 2:
         print("Table 4: Insufficient modality ablation records.")
         return

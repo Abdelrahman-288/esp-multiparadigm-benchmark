@@ -3,7 +3,7 @@
 - **Paper Title:** Continual Learning for Rotating Machinery Fault Diagnosis with Cross-Domain Variations
 - **Authors:** C. Risca, A. Lourenco, and G. Marreiros
 - **Venue:** arXiv preprint arXiv:2504.10151, 2025
-- **Benchmark Fidelity Label:** `ADAPTED`
+- **Benchmark Fidelity Label:** `INSPIRED-BY` (PDF audit 2026-12-06, see pdf_audit_2026-12-06.md: the "Original Paper Formulation" below was written without the PDF and is wrong)
 
 ---
 

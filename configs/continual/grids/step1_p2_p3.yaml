@@ -1,0 +1,39 @@
+# Step 1 Primary Grid: All 21 Methods x P2 (4 folds) & P3 LOPO (11 folds) x 5 Seeds
+
+methods:
+  - "joint"
+  - "cumulative"
+  - "finetune"
+  - "er"
+  - "balanced_er"
+  - "der_plus"
+  - "gdumb"
+  - "agem"
+  - "icarl"
+  - "ewc"
+  - "online_ewc"
+  - "si"
+  - "mas"
+  - "lwf"
+  - "lucir"
+  - "asbr_cl"
+  - "dggn_fscfd"
+  - "risca_replay"
+  - "scil"
+  - "uciln"
+  - "cir_buffer"
+
+protocols:
+  - "P2"
+  - "P3"
+
+protocol_folds:
+  P2: [0, 1, 2, 3]
+  P3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+scenario: "S1"
+modality: "tabular"
+imbalance_strategies: ["none"]
+buffer_sizes: [50]
+epochs: 15
+seeds: [42, 66, 2024, 3407, 6546]

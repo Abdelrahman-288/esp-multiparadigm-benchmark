@@ -1,0 +1,18 @@
+# Step 6: representation ablation (tabular vs spectrum band vs harmonic patches) on S1 P3, tuned.
+# Tuning was done on tabular features only (P2 fold-0 val, training pumps); the same lr/epochs/method HPs are
+# reused for spectrum_band (Conv1DNet) and patches (PatchTransformer): flagged as "tabular-tuned" in the report.
+# Tabular runs share run IDs with step3_tuned / step6_architecture and are skipped.
+tuned: true
+
+# dyn_expand / memo are excluded: their branch split (ExpandableNet) is implemented for TabularMLP.backbone only.
+methods: [joint, finetune, er, gdumb, icarl, dggn_fscfd]
+
+protocols: [P3]
+protocol_folds:
+  P3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+scenario: "S1"
+modalities: [tabular, spectrum_band, patches]
+imbalance_strategies: ["none"]
+buffer_sizes: [50]
+seeds: [42, 66, 2024, 3407, 6546]

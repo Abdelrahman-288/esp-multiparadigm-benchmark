@@ -1,0 +1,37 @@
+# Step 1 Leakage Reference Grid: All 21 Methods x P1 (5 random folds) x 5 Seeds
+
+methods:
+  - "joint"
+  - "cumulative"
+  - "finetune"
+  - "er"
+  - "balanced_er"
+  - "der_plus"
+  - "gdumb"
+  - "agem"
+  - "icarl"
+  - "ewc"
+  - "online_ewc"
+  - "si"
+  - "mas"
+  - "lwf"
+  - "lucir"
+  - "asbr_cl"
+  - "dggn_fscfd"
+  - "risca_replay"
+  - "scil"
+  - "uciln"
+  - "cir_buffer"
+
+protocols:
+  - "P1"
+
+protocol_folds:
+  P1: [0, 1, 2, 3, 4]
+
+scenario: "S1"
+modality: "tabular"
+imbalance_strategies: ["none"]
+buffer_sizes: [50]
+epochs: 15
+seeds: [42, 66, 2024, 3407, 6546]
