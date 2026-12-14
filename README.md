@@ -53,7 +53,7 @@ Evaluated under strict spatial pump isolation (Group K-Fold, zero test leakage) 
 | | **SCIL (2026)** | `ADAPTED` | 16.73% | 37.42% | 0.2337 | -0.2439 | 0.2439 | **0.8269** | 0.0000 | 9.2 | 17.5 |
 | | **CIR-BUFFER (2023)** | `ADAPTED` | 0.67% | 20.00% | 0.0026 | -0.4415 | 0.4415 | 0.0000 | **1.0000** | 12.3 | 17.5 |
 
-*Complete camera-ready LaTeX table:* [`results/aggregated/summary_tables/table1_main_benchmark.tex`](results/aggregated/summary_tables/table1_main_benchmark.tex)
+*Complete camera-ready LaTeX table:* [`results/aggregated/superseded/summary_tables/table1_main_benchmark.tex`](results/aggregated/superseded/summary_tables/table1_main_benchmark.tex)
 
 ---
 
