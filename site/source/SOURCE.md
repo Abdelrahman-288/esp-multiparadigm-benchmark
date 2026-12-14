@@ -8,8 +8,7 @@ repository **wesam1102003/esp-fault-diagnosis**:
 - Commit copied: `6fdcddbe9147297ac6d2489068e7d7b0c56caa12`
 - Licence: MIT, copyright 2026 ESP Fault Diagnosis Graduation Project Team (see `LICENSE-upstream.txt`)
 
-Team: Wesam Elsaeed Elsayed Baraka, Abdelrahman Ashraf Ismail Mahmoud, Abdelrahman Ihab Moustafa Aly,
-Noura Eslam Abdelsalam Salm, Amr Khaled Mohamed Shehata. Supervisor: Dr. Rami Zewail.
+Team: Abdelrahman Ihab Moustafa Aly, Abdelrahman Ashraf Ismail Mahmoud, Wesam Elsaeed Elsayed Baraka, Noura Eslam Abdelsalam Salm, Amr Khaled Mohamed Shehata. Supervisor: Dr. Rami Zewail.
 
 `scripts/build_site_data.py` reads these copies, so the site can be rebuilt without access to the upstream repository.
 
