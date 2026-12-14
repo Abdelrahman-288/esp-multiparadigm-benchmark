@@ -182,8 +182,8 @@ def build(out_path):
     n_total, n_smoke, counts, step2, pooled_f1 = scan_runs()
     tuning, tuning_old = load_tuning()
     logs = log_status()
-    p3 = parse_md_table(RES / "aggregated" / "statistical_significance_P3.md")
-    fr = {p: friedman_line(RES / "aggregated" / f"statistical_significance_{p}.md") for p in ("P1", "P2", "P3")}
+    p3 = parse_md_table(RES / "aggregated" / "statistical_significance_P3_tuned.md")
+    fr = {p: friedman_line(RES / "aggregated" / f"statistical_significance_{p}{'_tuned' if p == 'P3' else ''}.md") for p in ("P1", "P2", "P3")}
 
     story = []
     W = 17 * cm
