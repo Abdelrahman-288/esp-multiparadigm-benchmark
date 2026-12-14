@@ -47,7 +47,7 @@
     ["04", "Continual learning", intBest ? intBest.macro_f1 : null, "iCaRL after three stages, 45 features, memory of 200 spectra. Finds 85 % of Misalignment on unseen pumps.", "#continual"]
   ];
   document.getElementById("paradigm-cards").innerHTML = cards.map(function (c) {
-    return '<a class="pcard" href="' + c[5] + '"><span class="muted">' + c[0] + "</span><h3>" + esc(c[1]) +
+    return '<a class="pcard" href="' + c[4] + '"><span class="muted">' + c[0] + "</span><h3>" + esc(c[1]) +
       '</h3><b class="big">' + f3(c[2]) + '</b><span class="muted">macro-F1</span><p>' + esc(c[3]) + "</p></a>";
   }).join("");
 
